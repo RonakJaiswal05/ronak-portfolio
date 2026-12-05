@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect } from "react";
 import { readInitialMode } from "@/lib/mode";
-import { useOrbit } from "@/lib/store";
+import { restoreFlightLog, useOrbit } from "@/lib/store";
 import { Intro } from "@/ui/Intro";
 
 /**
@@ -32,6 +32,7 @@ export function ExperienceGate() {
       /* ignore */
     }
     useOrbit.setState({ muted });
+    restoreFlightLog();
     useOrbit.getState().setMode(mode, reason);
   }, []);
 

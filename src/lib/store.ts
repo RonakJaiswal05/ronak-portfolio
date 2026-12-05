@@ -158,3 +158,50 @@ export const useOrbit = create<OrbitState>((set, get) => ({
   },
   setIndexOpen: (indexOpen) => set({ indexOpen }),
 }));
+
+/**
+ * Flight log: visited bodies, achievements and the secret planet persist in
+ * localStorage, so a returning visitor keeps their progress (and the hidden
+ * world stays on the map once found). Restored by `restoreFlightLog()`.
+ */
+const LOG_KEY = "orbit:log";
+
+export function restoreFlightLog() {
+  try {
+    const raw = localStorage.getItem(LOG_KEY);
+    if (!raw) return;
+    const log = JSON.parse(raw) as Partial<Pick<OrbitState, "visited" | "achievements" | "secretUnlocked">>;
+    const valid = (ids: unknown, known: (id: string) => boolean) =>
+      Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string" && known(id)) : [];
+    useOrbit.setState({
+      visited: valid(log.visited, () => true),
+      achievements: valid(log.achievements, (id) => id in ACHIEVEMENTS),
+      secretUnlocked: log.secretUnlocked === true,
+    });
+  } catch {
+    /* corrupt or unavailable storage: start fresh */
+  }
+}
+
+if (typeof window !== "undefined") {
+  useOrbit.subscribe((s, prev) => {
+    if (
+      s.visited === prev.visited &&
+      s.achievements === prev.achievements &&
+      s.secretUnlocked === prev.secretUnlocked
+    )
+      return;
+    try {
+      localStorage.setItem(
+        LOG_KEY,
+        JSON.stringify({
+          visited: s.visited,
+          achievements: s.achievements,
+          secretUnlocked: s.secretUnlocked,
+        }),
+      );
+    } catch {
+      /* storage can be unavailable in private modes */
+    }
+  });
+}
