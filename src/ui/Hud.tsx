@@ -153,7 +153,7 @@ function CenterPrompt() {
         audio.cue("engage");
         startTour();
       }}
-      className="bg-amber text-void inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-medium shadow-[0_10px_40px_-10px_rgb(255_179_92/0.6)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
+      className="bg-amber text-void inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-medium whitespace-nowrap shadow-[0_10px_40px_-10px_rgb(255_179_92/0.6)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
     >
       <Navigation aria-hidden className="size-4" />
       Start autopilot tour

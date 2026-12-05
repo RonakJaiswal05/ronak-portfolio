@@ -1,60 +1,42 @@
 "use client";
 
-import gsap from "gsap";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { portfolio } from "@/content/portfolio";
 import { audio } from "@/lib/audio";
 import { switchMode } from "@/lib/mode";
-import { runtime } from "@/lib/runtime";
+import { preloadOrbit } from "@/lib/preload";
 import { useOrbit } from "@/lib/store";
-
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * The cinematic opening.
- *  1. Loading: real progress reported by the scene (chunk, fonts, shader compile, first frames).
- *  2. Ready: an "Engage" button. It's also the user gesture that unlocks audio.
- *  3. Warp: star streaks and FOV stretch while the ship drops out of hyperspace.
+ *  1. Standby: name, an "Engage" button and the classic-view escape hatch.
+ *     Nothing 3D has been downloaded or run yet; hovering or focusing Engage
+ *     starts fetching the scene chunk.
+ *  2. Loading: after Engage (also the user gesture that unlocks audio), real
+ *     progress reported by the scene: fonts, shader compile, first frames.
+ *  3. Warp: as soon as the scene is ready, star streaks and FOV stretch while
+ *     the ship drops out of hyperspace (choreographed in `director.ts`, so
+ *     this file stays free of three.js and GSAP).
  *  4. Title card: the name resolves letter by letter, then gets out of the way.
  */
 export function Intro() {
   const phase = useOrbit((s) => s.phase);
   const progress = useOrbit((s) => s.loadProgress);
   const label = useOrbit((s) => s.loadLabel);
-  const mode = useOrbit((s) => s.mode);
   const title = useOrbit((s) => s.titleVisible);
   const setTitle = (titleVisible: boolean) => useOrbit.setState({ titleVisible });
-  const engageButton = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (phase === "ready" && mode === "3d") engageButton.current?.focus({ preventScroll: true });
-  }, [phase, mode]);
 
   const engage = () => {
-    const { muted, setPhase } = useOrbit.getState();
+    const { muted, setPhase, setLoad } = useOrbit.getState();
     audio.start(muted);
-    if (prefersReducedMotion()) {
-      setPhase("flight");
-      setTitle(true);
-      return;
-    }
-    audio.cue("warp");
-    setPhase("warp");
-    runtime.warp.amount = 0;
-    runtime.warp.travel = 1;
-    const tl = gsap.timeline({
-      onComplete: () => {
-        useOrbit.getState().setPhase("flight");
-      },
-    });
-    tl.to(runtime.warp, { amount: 1, duration: 0.7, ease: "power2.in" })
-      .to(runtime.warp, { travel: 0, duration: 3.1, ease: "expo.out" }, 0.2)
-      .to(runtime.warp, { amount: 0, duration: 1.8, ease: "expo.out" }, 1.4)
-      .call(() => setTitle(true), [], 1.6);
+    audio.cue("engage");
+    setLoad(0.08, "Downloading the engine");
+    setPhase("loading");
+    void preloadOrbit();
   };
 
-  const showOverlay = phase === "loading" || phase === "ready";
+  const showOverlay = phase === "standby" || phase === "loading" || phase === "ready";
+  const loading = phase !== "standby";
 
   return (
     <>
@@ -71,48 +53,63 @@ export function Intro() {
           </p>
           <p className="text-bone/60 mt-1 text-sm">{portfolio.profile.role}</p>
 
-          <div className="mt-10">
+          {/* Progress replaces the buttons once the visitor has engaged. */}
+          <div className="relative mt-10 min-h-12">
             <div
-              role="progressbar"
-              aria-label="Loading the solar system"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(progress * 100)}
-              className="bg-bone/12 h-px w-full"
+              className={`flex flex-wrap items-center gap-x-6 gap-y-3 transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)] ${
+                loading ? "pointer-events-none -translate-y-1 opacity-0" : "opacity-100"
+              }`}
+              inert={loading}
+            >
+              <button
+                type="button"
+                onClick={engage}
+                onPointerEnter={preloadOrbit}
+                onPointerDown={preloadOrbit}
+                onFocus={preloadOrbit}
+                className="bg-amber text-void inline-flex min-h-12 items-center rounded-full px-7 text-sm font-semibold tracking-wide shadow-[0_10px_40px_-10px_rgb(255_179_92/0.7)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
+              >
+                Engage
+              </button>
+              <button
+                type="button"
+                onClick={() => switchMode("classic")}
+                className="link text-bone/70 text-sm"
+              >
+                Use the classic view instead
+              </button>
+            </div>
+
+            <div
+              className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 transition-opacity duration-500 ${
+                loading ? "opacity-100 delay-200" : "opacity-0"
+              }`}
+              aria-hidden={!loading}
             >
               <div
-                className="bg-amber h-px origin-left transition-transform duration-500 ease-[var(--ease-out-expo)]"
-                style={{ transform: `scaleX(${progress})` }}
-              />
-            </div>
-            <div className="tabular text-bone/60 mt-3 flex justify-between font-mono text-[11px]">
-              <span aria-live="polite">{label}</span>
-              <span>{String(Math.round(progress * 100)).padStart(3, " ")}%</span>
+                role="progressbar"
+                aria-label="Loading the solar system"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(progress * 100)}
+                className="bg-bone/12 h-px w-full"
+              >
+                <div
+                  className="bg-amber h-px origin-left transition-transform duration-500 ease-[var(--ease-out-expo)]"
+                  style={{ transform: `scaleX(${progress})` }}
+                />
+              </div>
+              <div className="tabular text-bone/60 mt-3 flex justify-between font-mono text-xs">
+                <span aria-live="polite">{loading ? label : ""}</span>
+                <span>{String(Math.round(progress * 100)).padStart(3, " ")}%</span>
+              </div>
             </div>
           </div>
 
-          <div
-            className={`mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)] ${
-              phase === "ready" ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
-            }`}
-          >
-            <button
-              ref={engageButton}
-              type="button"
-              onClick={engage}
-              disabled={phase !== "ready"}
-              className="bg-amber text-void inline-flex min-h-12 items-center rounded-full px-7 text-sm font-semibold tracking-wide shadow-[0_10px_40px_-10px_rgb(255_179_92/0.7)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
-            >
-              Engage
-            </button>
-            <button type="button" onClick={() => switchMode("classic")} className="link text-bone/70 text-sm">
-              Use the classic view instead
-            </button>
-          </div>
-          <p
-            className={`text-bone/50 mt-6 text-xs transition-opacity duration-700 ${phase === "ready" ? "opacity-100" : "opacity-0"}`}
-          >
-            Sound on. Fly with WASD and drag to steer, or let the autopilot give you the tour.
+          <p className="text-bone/50 mt-6 text-xs">
+            Sound on. <span className="pointer-coarse:hidden">Fly with WASD and drag to steer</span>
+            <span className="hidden pointer-coarse:inline">Fly with the thumbstick and drag to look</span>, or
+            let the autopilot give you the tour.
           </p>
         </div>
       </div>
@@ -153,7 +150,7 @@ function TitleCard({ onDone }: { onDone: () => void }) {
   return (
     <div
       aria-hidden
-      className={`pointer-events-none fixed top-[16vh] left-[6vw] z-20 transition-[opacity,filter,transform] duration-[900ms] ease-[var(--ease-out-expo)] ${
+      className={`pointer-events-none fixed top-[16vh] right-[6vw] left-[6vw] z-20 transition-[opacity,filter,transform] duration-[900ms] ease-[var(--ease-out-expo)] ${
         leaving ? "-translate-y-3 opacity-0 blur-md" : "opacity-100"
       }`}
     >

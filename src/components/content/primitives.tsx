@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 export function Badge({ children, tint }: { children: ReactNode; tint?: string }) {
   return (
     <span
-      className="border-bone/15 bg-bone/[0.04] text-bone/80 inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[11px] tracking-wide"
+      className="border-bone/15 bg-bone/[0.04] text-bone/80 inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-xs tracking-wide"
       style={tint ? { borderColor: `color-mix(in oklab, ${tint} 40%, transparent)` } : undefined}
     >
       {tint && <span aria-hidden className="size-1.5 rounded-full" style={{ background: tint }} />}

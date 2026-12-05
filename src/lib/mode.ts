@@ -5,6 +5,9 @@
  * (`MODE_SCRIPT`), so there's no flash of the wrong view. It picks classic
  * for crawlers, reduced-motion users and low-power devices, and honours a
  * saved choice or a `?view=classic|3d` URL parameter.
+ *
+ * Software WebGL (no GPU) can only be detected once a context exists, so the
+ * 3D app checks for it itself and calls `fallBackToClassic` (see OrbitApp).
  */
 import { type ViewMode, useOrbit } from "./store";
 
@@ -43,4 +46,27 @@ export function switchMode(mode: ViewMode) {
     window.scrollTo({ top: 0 });
     requestAnimationFrame(() => document.getElementById("classic-title")?.focus({ preventScroll: true }));
   }
+}
+
+/** True when the visitor explicitly asked for a view (URL or a saved choice). */
+function explicitChoice() {
+  if (new URLSearchParams(location.search).get("view")) return true;
+  try {
+    return localStorage.getItem("orbit:view") !== null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Automatic downgrade to the classic view (e.g. a software WebGL renderer),
+ * unless the visitor chose a view themselves. Not persisted, so a better
+ * device next time still gets the 3D experience.
+ */
+export function fallBackToClassic(reason: string) {
+  if (explicitChoice()) return;
+  const d = document.documentElement;
+  d.dataset.mode = "classic";
+  d.dataset.reason = reason;
+  useOrbit.getState().setMode("classic", reason);
 }

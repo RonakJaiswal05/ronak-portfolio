@@ -8,8 +8,17 @@
  *   cracks in lava and ice.
  * - `voronoi`: distance to the nearest two cell points (F1, F2). F1 gives
  *   craters and cells, F2 - F1 gives crisp facet edges for crystal worlds.
+ *
+ * Loop bounds include `uLoopGuard`, a uniform that is never set and so is
+ * always 0. The bound is then unknown at compile time, so the driver keeps a
+ * real loop instead of unrolling it. Unrolled, every octave inlines a full
+ * copy of simplex noise, and on Windows (ANGLE → Direct3D) that made each
+ * planet shader take over a second to compile, freezing the page on load.
+ * At run time the difference is negligible.
  */
 export const NOISE_GLSL = /* glsl */ `
+uniform highp int uLoopGuard;
+
 vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
 vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
 vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
@@ -62,7 +71,7 @@ float snoise(vec3 v) {
 float fbm(vec3 p) {
   float sum = 0.0;
   float amp = 0.5;
-  for (int i = 0; i < 5; i++) {
+  for (int i = 0; i < 5 + uLoopGuard; i++) {
     sum += amp * snoise(p);
     p = p * 2.03 + vec3(1.7, 9.2, 4.1);
     amp *= 0.5;
@@ -74,7 +83,7 @@ float fbm(vec3 p) {
 float fbm3(vec3 p) {
   float sum = 0.0;
   float amp = 0.5;
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < 3 + uLoopGuard; i++) {
     sum += amp * snoise(p);
     p = p * 2.07 + vec3(3.1, 1.3, 7.7);
     amp *= 0.5;
@@ -86,7 +95,7 @@ float fbm3(vec3 p) {
 float ridged(vec3 p) {
   float sum = 0.0;
   float amp = 0.5;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 4 + uLoopGuard; i++) {
     float n = 1.0 - abs(snoise(p));
     sum += amp * n * n;
     p *= 2.1;
@@ -108,9 +117,9 @@ vec3 voronoi(vec3 p) {
   float d1 = 8.0;
   float d2 = 8.0;
   float id = 0.0;
-  for (int k = -1; k <= 1; k++)
-  for (int j = -1; j <= 1; j++)
-  for (int i = -1; i <= 1; i++) {
+  for (int k = -1; k <= 1 + uLoopGuard; k++)
+  for (int j = -1; j <= 1 + uLoopGuard; j++)
+  for (int i = -1; i <= 1 + uLoopGuard; i++) {
     vec3 g = vec3(float(i), float(j), float(k));
     vec3 o = hash33(b + g);
     vec3 r = g + o - f;

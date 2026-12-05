@@ -5,7 +5,9 @@
  * radar, the autopilot, proximity checks) calls `bodyPosition` with the same
  * universe time, so they can never disagree.
  */
-import { Vector3 } from "three";
+// Type-only: this module is imported by the store, which ships in the initial
+// bundle, so it must not pull three.js in at runtime.
+import type { Vector3 } from "three";
 import { portfolio } from "@/content/portfolio";
 import type { PlanetLook, PlanetSurface, Project } from "@/content/types";
 import { hashString, seededRandom } from "./random";
@@ -174,13 +176,11 @@ function eccentricAnomaly(meanAnomaly: number, e: number) {
   return E;
 }
 
-const tmp = new Vector3();
-
 /**
  * World position of a body at universe time `t`.
  * For the belt, pass the ship position to get the nearest point on the ring.
  */
-export function bodyPosition(body: Body, t: number, out = new Vector3(), near?: Vector3): Vector3 {
+export function bodyPosition(body: Body, t: number, out: Vector3, near?: Vector3): Vector3 {
   const o = body.orbit;
   switch (body.kind) {
     case "sun":
@@ -196,8 +196,11 @@ export function bodyPosition(body: Body, t: number, out = new Vector3(), near?: 
       const x = a * (Math.cos(E) - e);
       const y = a * Math.sqrt(1 - e * e) * Math.sin(E);
       // Ellipse in its own plane, tilted by the inclination, then rotated around Y by the node angle.
-      tmp.set(x, y * Math.sin(inclination), y * Math.cos(inclination));
-      return out.copy(tmp).applyAxisAngle(UP, node);
+      const px = x;
+      const pz = y * Math.cos(inclination);
+      const cos = Math.cos(node);
+      const sin = Math.sin(node);
+      return out.set(px * cos + pz * sin, y * Math.sin(inclination), -px * sin + pz * cos);
     }
     default: {
       const angle = o.phase + t * o.speed;
@@ -210,7 +213,17 @@ export function bodyPosition(body: Body, t: number, out = new Vector3(), near?: 
   }
 }
 
-export const UP = new Vector3(0, 1, 0);
+/** Minimal stand-in for a Vector3 so this module needs no three.js at runtime. */
+const scratchXYZ = { x: 0, y: 0, z: 0 };
+const scratch = {
+  ...scratchXYZ,
+  set(this: typeof scratchXYZ, x: number, y: number, z: number) {
+    this.x = x;
+    this.y = y;
+    this.z = z;
+    return this;
+  },
+} as unknown as Vector3;
 
 /** Distance from a point to a body's surface (or to the belt's band). */
 export function surfaceDistance(body: Body, t: number, point: Vector3): number {
@@ -219,5 +232,6 @@ export function surfaceDistance(body: Body, t: number, point: Vector3): number {
     const outside = Math.max(0, Math.abs(radial) - BELT.width);
     return Math.hypot(outside, Math.max(0, Math.abs(point.y) - BELT.thickness));
   }
-  return bodyPosition(body, t, tmp).distanceTo(point) - body.radius;
+  const c = bodyPosition(body, t, scratch);
+  return Math.hypot(c.x - point.x, c.y - point.y, c.z - point.z) - body.radius;
 }

@@ -75,8 +75,16 @@ export function CameraRig() {
     const dt = Math.min(rawDt, 0.05);
     const ship = runtime.ship;
     const speedFactor = Math.min(1, ship.speed / BOOST_SPEED);
+    // Portrait screens have a narrow horizontal field of view, so the ship would
+    // fill the frame. Pull back and widen the FOV in proportion to how tall the
+    // screen is (0 at square or wider, 1 at a typical phone).
+    const aspect = size.width / size.height;
+    const portrait = Math.min(1, Math.max(0, (1 - aspect) / 0.5));
+    const chaseScale = 1 + portrait * 0.45;
 
-    offset.set(0, 2.1 + speedFactor * 0.6, 8.5 + speedFactor * 5).applyQuaternion(ship.quaternion);
+    offset
+      .set(0, (2.1 + speedFactor * 0.6) * chaseScale, (8.5 + speedFactor * 5) * chaseScale)
+      .applyQuaternion(ship.quaternion);
     const desired = landPos.copy(ship.position).add(offset);
     if (!initialised.current || runtime.warp.travel > 0.001) {
       chasePos.copy(desired);
@@ -91,7 +99,7 @@ export function CameraRig() {
     const body = runtime.landing.targetId ? BODY_BY_ID.get(runtime.landing.targetId) : null;
     if (body && p > 0) {
       if (body.kind !== "belt") bodyPosition(body, runtime.time, runtime.landing.anchor);
-      landedPose(body, runtime.landing.anchor, size.width / size.height, landPos, landLook);
+      landedPose(body, runtime.landing.anchor, aspect, landPos, landLook);
       camera.position.lerpVectors(chasePos, landPos, p);
       chaseLook.lerpVectors(smoothedLook.current, landLook, p);
       camera.lookAt(chaseLook);
@@ -100,7 +108,7 @@ export function CameraRig() {
       camera.lookAt(smoothedLook.current);
     }
 
-    const fov = 56 + speedFactor * 14 + runtime.warp.amount * 50 - p * 14;
+    const fov = 56 + portrait * 16 + speedFactor * 14 + runtime.warp.amount * 50 - p * 14;
     if (Math.abs(camera.fov - fov) > 0.01) {
       camera.fov += (fov - camera.fov) * damp(4, dt);
       camera.updateProjectionMatrix();

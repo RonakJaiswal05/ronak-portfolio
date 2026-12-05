@@ -2,9 +2,11 @@
 
 import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { HalfFloatType, WebGLRenderTarget } from "three";
 import { startDirector } from "@/lib/director";
-import { switchMode } from "@/lib/mode";
+import { pendingLoads } from "@/lib/loadTasks";
+import { fallBackToClassic, switchMode } from "@/lib/mode";
 import { runtime } from "@/lib/runtime";
 import { useOrbit } from "@/lib/store";
 import { BODIES, bodyPosition } from "@/lib/world";
@@ -31,7 +33,7 @@ function detectLite() {
  * every shader program has compiled (the slow part), and a few frames have
  * actually rendered.
  */
-function LoadTracker() {
+function LoadTracker({ onCompiled }: { onCompiled: () => void }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
@@ -39,26 +41,52 @@ function LoadTracker() {
     let cancelled = false;
     const { setLoad, setPhase } = useOrbit.getState();
     const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+    // Without a GPU (SwiftShader, llvmpipe) the scene would rasterise on the
+    // CPU at a few frames per second: hand over to the classic view instead.
+    const ctx = gl.getContext();
+    const info = ctx.getExtension("WEBGL_debug_renderer_info");
+    const renderer = info ? String(ctx.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) {
+      fallBackToClassic("low-power");
+      return;
+    }
     (async () => {
       setLoad(0.45, "Generating planets");
       await frame();
       setLoad(0.55, "Compiling shaders");
+      // The render loop is held until this resolves. Drawing while programs
+      // are still compiling makes three.js wait on each one synchronously
+      // (getUniforms → link status), freezing the main thread for seconds.
+      //
+      // Program variants depend on where they draw: into a render target three
+      // uses linear output and no tone mapping. Every frame goes through the
+      // post-processing composer's offscreen buffer, so compile with an
+      // offscreen target bound, or the variants built here never get used.
+      const probe = new WebGLRenderTarget(1, 1, { type: HalfFloatType });
+      const previous = gl.getRenderTarget();
       try {
-        await gl.compileAsync(scene, camera);
+        gl.setRenderTarget(probe);
+        const compiling = gl.compileAsync(scene, camera);
+        gl.setRenderTarget(previous);
+        await Promise.all([compiling, pendingLoads()]);
       } catch {
         /* fall back to compiling on first draw */
+      } finally {
+        gl.setRenderTarget(previous);
+        probe.dispose();
       }
       if (cancelled) return;
+      onCompiled();
       setLoad(0.88, "Warming up the engines");
       for (let i = 0; i < 8; i++) await frame();
       if (cancelled) return;
-      setLoad(1, "Ready for launch");
+      setLoad(1, "Engaging");
       if (useOrbit.getState().phase === "loading") setPhase("ready");
     })();
     return () => {
       cancelled = true;
     };
-  }, [gl, scene, camera]);
+  }, [gl, scene, camera, onCompiled]);
   return null;
 }
 
@@ -80,6 +108,8 @@ export default function OrbitApp() {
   const [quality, setQuality] = useState<"high" | "low">(lite ? "low" : "high");
   const [visible, setVisible] = useState(true);
   const [fontsReady, setFontsReady] = useState(false);
+  const [compiled, setCompiled] = useState(false);
+  const markCompiled = useCallback(() => setCompiled(true), []);
 
   useEffect(() => startDirector(), []);
 
@@ -104,7 +134,11 @@ export default function OrbitApp() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  const running = mode === "3d" && visible;
+  // Also hold the render loop while the opaque "Ready for launch" overlay
+  // covers the scene: shaders are compiled and the first frames are warm, so
+  // there's nothing to show, and idling keeps the main thread (and battery)
+  // free until the visitor presses Engage.
+  const running = mode === "3d" && visible && compiled && phase !== "ready";
 
   return (
     <>
@@ -126,13 +160,13 @@ export default function OrbitApp() {
             <CameraRig />
             <WarpStreaks />
             <Effects quality={quality} />
-            <LoadTracker />
+            <LoadTracker onCompiled={markCompiled} />
             <DebugHandle />
           </Canvas>
         )}
       </div>
       {/* The cockpit UI is inert until the intro hands over control. */}
-      <div inert={phase === "loading" || phase === "ready"}>
+      <div inert={phase !== "warp" && phase !== "flight"}>
         <Hud onClassic={() => switchMode("classic")} />
         <Panel />
         <Toasts />

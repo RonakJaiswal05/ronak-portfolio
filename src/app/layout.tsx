@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
-import Script from "next/script";
 import { portfolio } from "@/content/portfolio";
 import { MODE_SCRIPT } from "@/lib/mode";
 import "./globals.css";
@@ -52,12 +51,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <body>
-        <Script id="orbit-mode" strategy="beforeInteractive">
-          {MODE_SCRIPT}
-        </Script>
-        {children}
-      </body>
+      <head>
+        {/* Must be a plain inline script in <head>: it runs during parsing, before
+            first paint, so the right view is painted first. (next/script's
+            beforeInteractive defers it until the runtime JS has loaded.) */}
+        <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

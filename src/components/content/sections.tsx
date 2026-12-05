@@ -116,7 +116,8 @@ export function ProjectContent({
 }
 
 export function SkillsContent({ as: H = "h2", showTitle = true }: { as?: Level; showTitle?: boolean }) {
-  const G = H === "h2" ? "h3" : "h4";
+  // Without its own title, group headings take the title's level so none is skipped.
+  const G = !showTitle ? H : H === "h2" ? "h3" : "h4";
   return (
     <div className="space-y-6">
       {showTitle && (
@@ -151,7 +152,7 @@ export function SkillsContent({ as: H = "h2", showTitle = true }: { as?: Level; 
 }
 
 export function ExperienceContent({ as: H = "h2", showTitle = true }: { as?: Level; showTitle?: boolean }) {
-  const R = H === "h2" ? "h3" : "h4";
+  const R = !showTitle ? H : H === "h2" ? "h3" : "h4";
   return (
     <div className="space-y-6">
       {showTitle && (

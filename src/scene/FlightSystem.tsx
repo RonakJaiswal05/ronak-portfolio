@@ -135,7 +135,7 @@ export function FlightSystem({ surface }: { surface: HTMLElement | null }) {
     ship.velocity.addScaledVector(accel, dt);
     ship.velocity.multiplyScalar(Math.exp(-drag * dt));
     ship.position.addScaledVector(ship.velocity, dt);
-    if (phase === "warp" || phase === "loading" || phase === "ready") {
+    if (phase !== "flight") {
       ship.yaw = SHIP_START_YAW;
       ship.pitch = 0;
       ship.quaternion.setFromEuler(euler.set(0, SHIP_START_YAW, 0));

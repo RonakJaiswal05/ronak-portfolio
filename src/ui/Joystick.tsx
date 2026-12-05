@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { runtime } from "@/lib/runtime";
+import { useOrbit } from "@/lib/store";
 
 const RADIUS = 52;
 
@@ -14,6 +15,8 @@ export function Joystick() {
   const knob = useRef<HTMLDivElement>(null);
   const base = useRef<HTMLDivElement>(null);
   const pointer = useRef<number | null>(null);
+  // Only while actually flying: hidden during the intro and while landed.
+  const flying = useOrbit((s) => s.phase === "flight" && !s.landedId);
 
   useEffect(() => {
     const mq = window.matchMedia("(pointer: coarse)");
@@ -23,7 +26,14 @@ export function Joystick() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  if (!coarse) return null;
+  useEffect(() => {
+    if (flying) return;
+    pointer.current = null;
+    runtime.input.joystick.x = runtime.input.joystick.y = 0;
+    runtime.input.boost = false;
+  }, [flying]);
+
+  if (!coarse || !flying) return null;
 
   const move = (clientX: number, clientY: number) => {
     const rect = base.current!.getBoundingClientRect();

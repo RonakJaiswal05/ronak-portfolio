@@ -162,7 +162,7 @@ export function Panel() {
       ].join(" ")}
     >
       <div className="border-bone/10 sticky top-0 z-10 flex items-center justify-between gap-3 border-b bg-[#0c0c15]/80 px-5 py-3 backdrop-blur-md">
-        <p className="text-bone/60 font-mono text-[11px] tracking-[0.18em] uppercase">
+        <p className="text-bone/60 font-mono text-xs tracking-[0.18em] uppercase">
           {touring && landedId ? `Tour · stop ${tourIndex + 1} of ${TOUR_ORDER.length}` : label}
         </p>
         <button

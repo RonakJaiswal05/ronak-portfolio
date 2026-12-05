@@ -42,6 +42,9 @@ export function Radar() {
     const draw = () => {
       frame = requestAnimationFrame(draw);
       const size = el.clientWidth;
+      // Hidden (classic view, collapsed layout): nothing to draw, and a zero
+      // size would give negative arc radii below.
+      if (size < 32) return;
       const dpr = Math.min(window.devicePixelRatio, 2);
       if (el.width !== size * dpr) {
         el.width = el.height = size * dpr;
@@ -156,7 +159,7 @@ export function Radar() {
             aria-current={autopilotTarget === b.id ? "location" : undefined}
           >
             <span
-              className={`border-bone/15 text-bone pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 border bg-[#0b0b14]/95 px-2 py-1 font-mono text-[10px] whitespace-nowrap transition-opacity duration-150 ${
+              className={`border-bone/15 text-bone pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 border bg-[#0b0b14]/95 px-2 py-1 font-mono text-xs whitespace-nowrap transition-opacity duration-150 ${
                 nearbyId === b.id
                   ? "opacity-100"
                   : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"

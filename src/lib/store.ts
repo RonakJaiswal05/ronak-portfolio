@@ -6,7 +6,11 @@ import { create } from "zustand";
 import { PLANET_BODIES } from "./world";
 
 export type ViewMode = "classic" | "3d";
-export type Phase = "loading" | "ready" | "warp" | "flight";
+/**
+ * standby: intro screen, nothing 3D loaded yet · loading: scene building after Engage
+ * ready: built, warp about to start · warp: hyperspace drop · flight: in control
+ */
+export type Phase = "standby" | "loading" | "ready" | "warp" | "flight";
 
 export interface Toast {
   id: number;
@@ -87,7 +91,7 @@ export const useOrbit = create<OrbitState>((set, get) => ({
   mode: "classic",
   modeResolved: false,
   classicReason: null,
-  phase: "loading",
+  phase: "standby",
   loadProgress: 0,
   loadLabel: "Plotting a course",
 

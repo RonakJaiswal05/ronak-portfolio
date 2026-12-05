@@ -23,7 +23,7 @@ export function ProjectPlate({ project }: { project: Project }) {
           <span className="bg-bone/20 size-2 rounded-full" />
           <span className="bg-bone/20 size-2 rounded-full" />
         </span>
-        <span className="text-bone/50 truncate font-mono text-[11px]">{domain}</span>
+        <span className="text-bone/65 truncate font-mono text-xs">{domain}</span>
       </div>
       <div
         className="relative aspect-[16/9]"
@@ -44,7 +44,7 @@ export function ProjectPlate({ project }: { project: Project }) {
           <p className="font-display text-bone text-lg leading-tight font-semibold [text-wrap:balance] sm:text-xl">
             {project.name}
           </p>
-          <p className="text-bone/60 mt-1 font-mono text-[11px]">Screenshot coming soon</p>
+          <p className="text-bone/60 mt-1 font-mono text-xs">Screenshot coming soon</p>
         </div>
       </div>
     </figure>

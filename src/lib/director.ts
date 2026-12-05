@@ -8,6 +8,10 @@
  * Tour: whenever the ship is idle mid-tour, it sets the autopilot to the next
  * stop. The autopilot lands on arrival, which pauses the tour until the
  * visitor presses "Next stop".
+ *
+ * Warp: when the scene reports "ready" after Engage, the ship drops out of
+ * hyperspace (streaks + FOV stretch driven by `runtime.warp`), then the title
+ * card plays and control is handed over.
  */
 import gsap from "gsap";
 import { audio } from "./audio";
@@ -15,8 +19,31 @@ import { runtime } from "./runtime";
 import { useOrbit } from "./store";
 import { BODY_BY_ID, TOUR_ORDER, bodyPosition } from "./world";
 
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function warpIn() {
+  const { setPhase } = useOrbit.getState();
+  if (prefersReducedMotion()) {
+    setPhase("flight");
+    useOrbit.setState({ titleVisible: true });
+    return;
+  }
+  audio.cue("warp");
+  setPhase("warp");
+  runtime.warp.amount = 0;
+  runtime.warp.travel = 1;
+  gsap
+    .timeline({ onComplete: () => useOrbit.getState().setPhase("flight") })
+    .to(runtime.warp, { amount: 1, duration: 0.7, ease: "power2.in" })
+    .to(runtime.warp, { travel: 0, duration: 3.1, ease: "expo.out" }, 0.2)
+    .to(runtime.warp, { amount: 0, duration: 1.8, ease: "expo.out" }, 1.4)
+    .call(() => useOrbit.setState({ titleVisible: true }), [], 1.6);
+}
+
 export function startDirector() {
   const unsubscribe = useOrbit.subscribe((state, prev) => {
+    if (state.phase === "ready" && prev.phase !== "ready") warpIn();
+
     if (state.landedId !== prev.landedId) {
       if (state.landedId) {
         const body = BODY_BY_ID.get(state.landedId);
