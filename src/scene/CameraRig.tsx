@@ -65,6 +65,9 @@ function landedPose(body: Body, anchor: Vector3, aspect: number, outPos: Vector3
  * back and widens the FOV. During a landing, `runtime.landing.progress`
  * (tweened by GSAP) blends to the framed pose; easing lives in the tween.
  */
+const reducedMotion =
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export function CameraRig() {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
   const size = useThree((s) => s.size);
@@ -106,6 +109,16 @@ export function CameraRig() {
     } else {
       camera.position.copy(chasePos);
       camera.lookAt(smoothedLook.current);
+    }
+
+    // Boost shake: a few incommensurate sines give an irregular, smooth
+    // tremor (random noise would read as jitter). Scaled by speed so it builds
+    // with the boost, faded out while landing, and skipped for reduced motion.
+    if (ship.boosting && !reducedMotion && p < 1) {
+      const t = performance.now() / 1000;
+      const amp = 0.035 * speedFactor * (1 - p);
+      camera.position.x += (Math.sin(t * 37.1) + Math.sin(t * 23.3) * 0.6) * amp;
+      camera.position.y += (Math.sin(t * 41.7) + Math.sin(t * 29.9) * 0.6) * amp;
     }
 
     const fov = 56 + portrait * 16 + speedFactor * 14 + runtime.warp.amount * 50 - p * 14;

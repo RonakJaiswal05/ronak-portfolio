@@ -4,14 +4,15 @@ Resume from here in a fresh session: read this file, then DECISIONS.md, then `sr
 
 ## Status
 
-| Phase                                                   | State |
-| ------------------------------------------------------- | ----- |
-| 1. Scaffold, lint/format, content file, README skeleton | done  |
-| 2. Universe                                             | done  |
-| 3. Flight & navigation                                  | done  |
-| 4. Panels, classic view, SEO                            | done  |
-| 5. Wow layer                                            | done  |
-| 6. Performance & polish                                 | next  |
+| Phase                                                   | State   |
+| ------------------------------------------------------- | ------- |
+| 1. Scaffold, lint/format, content file, README skeleton | done    |
+| 2. Universe                                             | done    |
+| 3. Flight & navigation                                  | done    |
+| 4. Panels, classic view, SEO                            | done    |
+| 5. Wow layer                                            | done    |
+| 6. Performance & polish                                 | done    |
+| Post-roadmap polish                                     | ongoing |
 
 ## Map of the code
 
@@ -53,6 +54,32 @@ and low-power devices; JSON-LD, OG image, sitemap, robots.
 - Visiting every planet reveals a hidden ninth world ("Kepler-800") at the edge of the system.
 - Konami code → barrel roll.
 - Landings verified on sun, planets, belt, comet, station and secret planet.
+
+## Phase 6 — done
+
+- Lighthouse (production build, `npx lighthouse@12`): mobile 90 / 100 / 100 / 100 (perf / a11y / best practices / SEO),
+  classic view mobile 91 / 100 / 100 / 100, desktop 100 across.
+- Engage-to-load intro: server-rendered standby screen (CSS starfield + system map), 3D chunk fetched on intent and
+  built after Engage, automatic warp. Mode script inlined in `<head>` so the right view paints first.
+- Shader programs compile in parallel against an offscreen target (see DECISIONS 10); render loop held until ready,
+  paused behind opaque overlays and when hidden. Software WebGL falls back to classic.
+- three.js kept out of the first load (`world.ts` type-only import).
+- Mobile: portrait chase camera (pulled back, wider FOV), joystick only while flying, poster-style intro, title card fits.
+- a11y: 12 px minimum text, contrast and heading-order fixes; Radar guards zero size.
+- Full README (features, controls, editing content, shaders, performance, Vercel deploy).
+- Checks: `npm run typecheck`, `npm run lint`, `npm run build` all clean.
+
+## Post-roadmap additions
+
+- Flight log persisted in localStorage (visited bodies, achievements, the hidden world stays unlocked).
+- Boost camera shake (sine tremor, respects reduced motion).
+
+## Testing notes
+
+- `window.__orbit` (dev only) exposes `{ runtime, BODIES, bodyPosition, store }` for driving the scene from devtools,
+  e.g. `__orbit.store.getState().land("comet")`.
+- Headless Chrome under Playwright sets `navigator.webdriver`, which the mode gate treats as a bot (classic view).
+  Launch with `--disable-blink-features=AutomationControlled` and a normal UA to test 3D.
 
 ## Known gaps / TODO for Ronak
 
