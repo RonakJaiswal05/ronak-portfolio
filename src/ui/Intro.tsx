@@ -31,7 +31,7 @@ export function Intro() {
     const { muted, setPhase, setLoad } = useOrbit.getState();
     audio.start(muted);
     audio.cue("engage");
-    setLoad(0.08, "Downloading the engine");
+    setLoad(0.08, "Downloading the engine…");
     setPhase("loading");
     void preloadOrbit();
   };
@@ -65,7 +65,10 @@ export function Intro() {
         </div>
 
         <div className="relative w-[min(420px,calc(100vw-3rem))]">
-          <p className="font-display text-bone text-xl font-semibold tracking-[0.06em] uppercase sm:text-2xl">
+          <p
+            translate="no"
+            className="font-display text-bone text-xl font-semibold tracking-[0.06em] uppercase sm:text-2xl"
+          >
             {portfolio.profile.name}
           </p>
           <p className="text-bone/60 mt-1 text-sm">{portfolio.profile.role}</p>

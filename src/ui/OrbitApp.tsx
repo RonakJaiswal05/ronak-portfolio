@@ -51,9 +51,9 @@ function LoadTracker({ onCompiled }: { onCompiled: () => void }) {
       return;
     }
     (async () => {
-      setLoad(0.45, "Generating planets");
+      setLoad(0.45, "Generating planets…");
       await frame();
-      setLoad(0.55, "Compiling shaders");
+      setLoad(0.55, "Compiling shaders…");
       // The render loop is held until this resolves. Drawing while programs
       // are still compiling makes three.js wait on each one synchronously
       // (getUniforms → link status), freezing the main thread for seconds.
@@ -77,10 +77,10 @@ function LoadTracker({ onCompiled }: { onCompiled: () => void }) {
       }
       if (cancelled) return;
       onCompiled();
-      setLoad(0.88, "Warming up the engines");
+      setLoad(0.88, "Warming up the engines…");
       for (let i = 0; i < 8; i++) await frame();
       if (cancelled) return;
-      setLoad(1, "Engaging");
+      setLoad(1, "Engaging…");
       if (useOrbit.getState().phase === "loading") setPhase("ready");
     })();
     return () => {
@@ -115,14 +115,14 @@ export default function OrbitApp() {
 
   // Labels are drawn with the page fonts, so make sure they're loaded first.
   useEffect(() => {
-    useOrbit.getState().setLoad(0.25, "Loading type");
+    useOrbit.getState().setLoad(0.25, "Loading type…");
     const root = getComputedStyle(document.documentElement);
     const display = root.getPropertyValue("--font-display").trim();
     const mono = root.getPropertyValue("--font-mono").trim();
     Promise.all([document.fonts.load(`600 30px ${display}`), document.fonts.load(`500 17px ${mono}`)])
       .catch(() => undefined)
       .then(() => {
-        useOrbit.getState().setLoad(0.35, "Building the solar system");
+        useOrbit.getState().setLoad(0.35, "Building the solar system…");
         setFontsReady(true);
       });
   }, []);

@@ -51,7 +51,7 @@ export function ClassicView() {
       </a>
 
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <a href="#main" className="font-display text-sm font-semibold tracking-[0.08em] uppercase">
+        <a href="#main" translate="no" className="font-display text-sm font-semibold tracking-[0.08em] uppercase">
           {profile.name}
         </a>
         <nav aria-label="Sections" className="hidden md:block">
@@ -78,6 +78,7 @@ export function ClassicView() {
             <div>
               <h1
                 id="classic-title"
+                translate="no"
                 tabIndex={-1}
                 className="font-display text-[clamp(2.75rem,8vw,6rem)] leading-[0.92] font-semibold tracking-[-0.035em] uppercase focus:outline-none"
               >

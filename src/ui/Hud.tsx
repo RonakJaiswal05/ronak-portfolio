@@ -185,7 +185,10 @@ export function Hud({ onClassic }: { onClassic: () => void }) {
             titleVisible ? "opacity-0 blur-sm" : "opacity-100"
           }`}
         >
-          <p className="font-display text-bone text-sm font-semibold tracking-[0.08em] uppercase sm:text-base">
+          <p
+            translate="no"
+            className="font-display text-bone text-sm font-semibold tracking-[0.08em] uppercase sm:text-base"
+          >
             {profile.name}
           </p>
           <p className="text-bone/60 mt-0.5 hidden text-xs sm:block">{profile.headline}</p>

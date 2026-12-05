@@ -36,6 +36,17 @@ body {
   color: #fff8ee;
 }
 
+/* Taps: no 300 ms double-tap-zoom wait, and a quiet highlight in the brand
+   colour instead of the platform's grey flash. */
+a,
+button,
+input,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(255 179 92 / 0.15);
+}
+
 [tabindex="-1"]:focus {
   outline: none;
 }
