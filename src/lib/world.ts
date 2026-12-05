@@ -102,7 +102,7 @@ function buildBodies(): Body[] {
       label: "Asteroid belt",
       caption: "Skills",
       radius: BELT.thickness,
-      approach: BELT.width + 6,
+      approach: 7,
       color: "#c9b79a",
       orbit: { radius: BELT.radius, speed: BELT.speed, phase: 0, inclination: 0 },
     },

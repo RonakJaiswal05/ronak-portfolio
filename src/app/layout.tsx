@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
+import Script from "next/script";
 import { portfolio } from "@/content/portfolio";
+import { MODE_SCRIPT } from "@/lib/mode";
 import "./globals.css";
 
 const display = Unbounded({ variable: "--font-display", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -40,8 +42,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <body>{children}</body>
+    // data-mode is set by MODE_SCRIPT before hydration, hence suppressHydrationWarning.
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+      <body>
+        <Script id="orbit-mode" strategy="beforeInteractive">
+          {MODE_SCRIPT}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }

@@ -12,21 +12,146 @@
   --font-sans: var(--font-body), system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
 }
 
 :root {
   color-scheme: dark;
   background: var(--color-void);
   color: var(--color-bone);
+  --hairline: rgb(239 230 214 / 0.14);
+  --bracket: rgb(239 230 214 / 0.55);
+  scrollbar-color: rgb(239 230 214 / 0.25) transparent;
 }
 
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
 }
 
 ::selection {
   background: rgb(255 179 92 / 0.35);
   color: #fff8ee;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+input,
+textarea {
+  caret-color: var(--color-amber);
+}
+
+/* Tabular numerals wherever numbers are measured. */
+.tabular {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* ── Cockpit glass ───────────────────────────────────────────────────────────
+   Smoked glass over a live scene. The blur is functional (keeps text legible
+   over moving stars), the corner brackets make it instrument, not card. */
+@utility glass {
+  background: linear-gradient(180deg, rgb(14 14 24 / 0.72), rgb(8 8 16 / 0.62));
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    0 24px 60px -20px rgb(0 0 0 / 0.7),
+    inset 0 1px 0 rgb(239 230 214 / 0.06);
+}
+
+@utility brackets {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    --b: var(--bracket);
+    --l: 12px;
+    background:
+      linear-gradient(var(--b), var(--b)) top left / var(--l) 1px no-repeat,
+      linear-gradient(var(--b), var(--b)) top left / 1px var(--l) no-repeat,
+      linear-gradient(var(--b), var(--b)) top right / var(--l) 1px no-repeat,
+      linear-gradient(var(--b), var(--b)) top right / 1px var(--l) no-repeat,
+      linear-gradient(var(--b), var(--b)) bottom left / var(--l) 1px no-repeat,
+      linear-gradient(var(--b), var(--b)) bottom left / 1px var(--l) no-repeat,
+      linear-gradient(var(--b), var(--b)) bottom right / var(--l) 1px no-repeat,
+      linear-gradient(var(--b), var(--b)) bottom right / 1px var(--l) no-repeat;
+  }
+}
+
+/* Thin custom scrollbars inside panels. */
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(239 230 214 / 0.22) transparent;
+  overscroll-behavior: contain;
+}
+
+/* Underlined links with a calm offset. */
+.link {
+  text-decoration: underline;
+  text-decoration-color: rgb(239 230 214 / 0.3);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s;
+}
+.link:hover {
+  text-decoration-color: var(--color-amber);
+}
+
+/* Mode switch: classic page is hidden (not removed) while the 3D view runs, so
+   its HTML is always in the document for crawlers and assistive tech toggles. */
+html[data-mode="3d"] #classic {
+  display: none;
+}
+html[data-mode="3d"] body {
+  overflow: hidden;
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(0.18em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+html[data-mode="classic"] #orbit-root {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

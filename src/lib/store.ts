@@ -57,6 +57,8 @@ interface OrbitState {
   muted: boolean;
   /** Projects index panel opened from the HUD. */
   indexOpen: boolean;
+  /** The intro title card is on screen (the HUD hides its own name meanwhile). */
+  titleVisible: boolean;
 
   setMode: (mode: ViewMode, reason?: string | null) => void;
   setPhase: (phase: Phase) => void;
@@ -67,7 +69,8 @@ interface OrbitState {
   setAutopilot: (id: string | null) => void;
   startTour: () => void;
   stopTour: () => void;
-  nextTourStop: () => void;
+  /** Advance the tour and take off in one update, so the director never sees a stale index. */
+  continueTour: () => void;
   unlock: (id: string) => void;
   dismissToast: (id: number) => void;
   setMuted: (muted: boolean) => void;
@@ -96,6 +99,7 @@ export const useOrbit = create<OrbitState>((set, get) => ({
   secretUnlocked: false,
   muted: false,
   indexOpen: false,
+  titleVisible: false,
 
   setMode: (mode, reason = null) => set({ mode, modeResolved: true, classicReason: reason }),
   setPhase: (phase) => set({ phase }),
@@ -120,9 +124,9 @@ export const useOrbit = create<OrbitState>((set, get) => ({
   leave: () => set({ landedId: null }),
 
   setAutopilot: (autopilotTarget) => set({ autopilotTarget }),
-  startTour: () => set({ touring: true, tourIndex: 0 }),
+  startTour: () => set({ touring: true, tourIndex: 0, landedId: null, autopilotTarget: null, indexOpen: false }),
   stopTour: () => set({ touring: false, autopilotTarget: null }),
-  nextTourStop: () => set((s) => ({ tourIndex: s.tourIndex + 1 })),
+  continueTour: () => set((s) => ({ tourIndex: s.tourIndex + 1, landedId: null })),
 
   unlock: (id) => {
     const { achievements } = get();
