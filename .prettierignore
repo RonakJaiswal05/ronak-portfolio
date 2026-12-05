@@ -1,0 +1,4 @@
+.next
+node_modules
+public/resume.html
+package-lock.json
