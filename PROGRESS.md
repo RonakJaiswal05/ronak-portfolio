@@ -84,5 +84,5 @@ and low-power devices; JSON-LD, OG image, sitemap, robots.
 ## Known gaps / TODO for Ronak
 
 - GitHub profile URL unknown: add it to `profile.links` in portfolio.ts.
-- `profile.siteUrl` is a placeholder until the real domain exists.
+- Live at https://ronak-portfolio-3d-olive.vercel.app (Vercel, auto-deploys from `main`). Update `profile.siteUrl` if a custom domain is added.
 - No real project screenshots yet; panels use generated placeholders.

@@ -36,7 +36,7 @@ export const portfolio: Portfolio = {
     ],
     resumeUrl: "/resume.html",
     // TODO: replace with the production domain once deployed.
-    siteUrl: "https://ronak-jaiswal.vercel.app",
+    siteUrl: "https://ronak-portfolio-3d-olive.vercel.app",
   },
 
   projects: [
