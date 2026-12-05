@@ -5,16 +5,22 @@ import { BELT, BODIES, COMET_ORBIT, PLANET_BODIES } from "@/lib/world";
  * each planet sits on its orbit in its own colour. Drawn from the same data,
  * so adding a project adds a dot here too.
  */
-export function OrbitDiagram() {
+export function OrbitDiagram({
+  id = "orbit-map",
+  className = "h-auto w-full",
+}: {
+  id?: string;
+  className?: string;
+}) {
   const size = 520;
   const c = size / 2;
   const scale = (size / 2 - 10) / 215;
   const station = BODIES.find((b) => b.kind === "station")!;
   const b = COMET_ORBIT.a * Math.sqrt(1 - COMET_ORBIT.e ** 2);
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="h-auto w-full" aria-hidden>
+    <svg viewBox={`0 0 ${size} ${size}`} className={className} aria-hidden>
       <defs>
-        <radialGradient id="sun-glow">
+        <radialGradient id={`${id}-sun`}>
           <stop offset="0%" stopColor="#fff3d6" />
           <stop offset="18%" stopColor="#ffb347" />
           <stop offset="45%" stopColor="#ff6a2a" stopOpacity="0.35" />
@@ -42,7 +48,7 @@ export function OrbitDiagram() {
           transform="rotate(52)"
         />
         <circle r={station.orbit.radius * scale * 0.98} fill="none" stroke="rgb(239 230 214 / 0.06)" />
-        <circle r={60} fill="url(#sun-glow)" />
+        <circle r={60} fill={`url(#${id}-sun)`} />
         {PLANET_BODIES.map((p, i) => {
           const a = p.orbit.phase + i * 0.4;
           const r = p.orbit.radius * scale;

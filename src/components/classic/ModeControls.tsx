@@ -19,7 +19,7 @@ export function LaunchButton({
     <button
       type="button"
       onClick={() => switchMode("3d")}
-      className={`inline-flex min-h-11 items-center gap-2 px-4 text-sm font-medium transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] ${look}`}
+      className={`inline-flex min-h-11 shrink-0 items-center gap-2 px-4 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] ${look}`}
     >
       <Orbit aria-hidden className="size-4" />
       {children ?? "Launch 3D"}

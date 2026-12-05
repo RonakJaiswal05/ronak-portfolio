@@ -5,6 +5,7 @@ import { portfolio } from "@/content/portfolio";
 import { audio } from "@/lib/audio";
 import { switchMode } from "@/lib/mode";
 import { preloadOrbit } from "@/lib/preload";
+import { OrbitDiagram } from "@/components/classic/OrbitDiagram";
 import { useOrbit } from "@/lib/store";
 
 /**
@@ -43,11 +44,27 @@ export function Intro() {
       <div
         aria-hidden={!showOverlay}
         inert={!showOverlay}
-        className={`bg-void fixed inset-0 z-50 grid place-items-center transition-opacity duration-700 ease-[var(--ease-out-expo)] ${
+        className={`bg-void fixed inset-0 z-50 grid place-items-center items-end pb-[14vh] transition-opacity duration-700 ease-[var(--ease-out-expo)] sm:items-center sm:justify-items-start sm:pb-0 sm:pl-[9vw] ${
           showOverlay ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <div className="w-[min(420px,calc(100vw-3rem))]">
+        {/* Backdrop, pure CSS/SVG: the WebGL scene doesn't exist yet. The map is
+            the same system the visitor is about to fly into; on Engage it
+            swells toward the viewer while the scene builds behind it. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="starfield absolute inset-0 opacity-70" />
+          <div className="absolute -top-[30vmax] -right-[25vmax] size-[80vmax] rounded-full bg-[radial-gradient(closest-side,rgb(255_179_92/0.16),rgb(255_106_42/0.06)_45%,transparent)]" />
+          <div className="absolute -bottom-[35vmax] -left-[30vmax] size-[90vmax] rounded-full bg-[radial-gradient(closest-side,rgb(20_26_74/0.55),transparent)]" />
+          <div
+            className={`absolute top-[32%] left-1/2 w-[min(150vw,1100px)] -translate-x-1/2 -translate-y-1/2 transition-[opacity,scale] duration-[6s] ease-[var(--ease-out-expo)] sm:top-1/2 sm:left-[68%] sm:w-[min(78vw,1100px)] ${
+              loading ? "scale-125 opacity-60" : "scale-100 opacity-35 sm:opacity-50"
+            }`}
+          >
+            <OrbitDiagram id="intro-map" />
+          </div>
+        </div>
+
+        <div className="relative w-[min(420px,calc(100vw-3rem))]">
           <p className="font-display text-bone text-xl font-semibold tracking-[0.06em] uppercase sm:text-2xl">
             {portfolio.profile.name}
           </p>
