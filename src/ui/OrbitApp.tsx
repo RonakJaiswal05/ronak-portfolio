@@ -67,7 +67,7 @@ function DebugHandle() {
   const state = useThree();
   useEffect(() => {
     if (process.env.NODE_ENV !== "production")
-      Object.assign(window, { __r3f: state, __orbit: { runtime, BODIES, bodyPosition } });
+      Object.assign(window, { __r3f: state, __orbit: { runtime, BODIES, bodyPosition, store: useOrbit } });
   }, [state]);
   return null;
 }
