@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Vector3 } from "three";
 import { audio } from "@/lib/audio";
 import { runtime } from "@/lib/runtime";
 import { useOrbit } from "@/lib/store";
-import { BELT, BODIES, COMET_ORBIT, WORLD_BOUNDS, bodyPosition } from "@/lib/world";
+import { BELT, BODIES, BODY_BY_ID, COMET_ORBIT, WORLD_BOUNDS, bodyPosition } from "@/lib/world";
 
 const pos = new Vector3();
 /** Precomputed comet path, drawn as a dotted ellipse. */
@@ -140,8 +140,21 @@ export function Radar() {
     setAutopilot(id);
   };
 
+  // One shared caption, anchored to the radar's right edge so it never runs
+  // off-screen: the hovered or focused blip, else whatever is in range.
+  const [pointed, setPointed] = useState<string | null>(null);
+  const captionBody = BODY_BY_ID.get(pointed ?? nearbyId ?? "");
+
   return (
     <nav aria-label="Radar: choose a destination" className="glass brackets relative p-1.5">
+      <p
+        aria-hidden
+        className={`border-bone/15 text-bone bg-ink/95 pointer-events-none absolute right-0 bottom-full mb-2 max-w-[calc(100vw-2rem)] truncate border px-2 py-1 font-mono text-xs transition-opacity duration-150 ${
+          captionBody ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {captionBody ? `${captionBody.label} · ${captionBody.caption}` : " "}
+      </p>
       <div ref={wrap} className="relative size-[132px] sm:size-[176px]">
         <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
         {BODIES.filter((b) => b.kind !== "secret" || secretUnlocked).map((b) => (
@@ -153,21 +166,17 @@ export function Radar() {
               else buttons.current.delete(b.id);
             }}
             onClick={() => go(b.id)}
-            onMouseEnter={() => audio.cue("hover")}
-            className={`group absolute top-0 left-0 rounded-full outline-offset-0 will-change-transform ${b.kind === "sun" ? "m-1.5 size-3" : "m-1 size-4"}`}
+            onMouseEnter={() => {
+              audio.cue("hover");
+              setPointed(b.id);
+            }}
+            onMouseLeave={() => setPointed((p) => (p === b.id ? null : p))}
+            onFocus={() => setPointed(b.id)}
+            onBlur={() => setPointed((p) => (p === b.id ? null : p))}
+            className={`absolute top-0 left-0 rounded-full outline-offset-0 will-change-transform ${b.kind === "sun" ? "m-1.5 size-3" : "m-1 size-4"}`}
             aria-label={`Autopilot to ${b.label}, ${b.caption}`}
             aria-current={autopilotTarget === b.id ? "location" : undefined}
-          >
-            <span
-              className={`border-bone/15 text-bone pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 border bg-[#0b0b14]/95 px-2 py-1 font-mono text-xs whitespace-nowrap transition-opacity duration-150 ${
-                nearbyId === b.id
-                  ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
-              }`}
-            >
-              {b.label} · {b.caption}
-            </span>
-          </button>
+          />
         ))}
       </div>
     </nav>

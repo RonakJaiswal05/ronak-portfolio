@@ -13,7 +13,7 @@ export function LaunchButton({
 }) {
   const look =
     variant === "primary"
-      ? "bg-amber text-void hover:bg-[#ffc47e]"
+      ? "bg-amber text-void hover:bg-amber-hover"
       : "border border-bone/25 text-bone hover:border-bone/60 hover:bg-bone/[0.06]";
   return (
     <button

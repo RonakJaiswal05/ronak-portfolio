@@ -87,7 +87,7 @@ export function Intro() {
                 onPointerEnter={preloadOrbit}
                 onPointerDown={preloadOrbit}
                 onFocus={preloadOrbit}
-                className="bg-amber text-void inline-flex min-h-12 items-center rounded-full px-7 text-sm font-semibold tracking-wide shadow-[0_10px_40px_-10px_rgb(255_179_92/0.7)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
+                className="bg-amber text-void hover:bg-amber-hover inline-flex min-h-12 items-center rounded-full px-7 text-sm font-semibold tracking-wide shadow-[0_10px_40px_-10px_rgb(255_179_92/0.7)] transition-[background-color,transform] duration-200 active:scale-[0.98]"
               >
                 Engage
               </button>
@@ -126,7 +126,7 @@ export function Intro() {
             </div>
           </div>
 
-          <p className="text-bone/50 mt-6 text-xs">
+          <p className="text-bone/65 mt-6 text-xs">
             Sound on. <span className="pointer-coarse:hidden">Fly with WASD and drag to steer</span>
             <span className="hidden pointer-coarse:inline">Fly with the thumbstick and drag to look</span>, or
             let the autopilot give you the tour.

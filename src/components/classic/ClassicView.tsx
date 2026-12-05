@@ -51,7 +51,11 @@ export function ClassicView() {
       </a>
 
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <a href="#main" translate="no" className="font-display text-sm font-semibold tracking-[0.08em] uppercase">
+        <a
+          href="#main"
+          translate="no"
+          className="font-display text-sm font-semibold tracking-[0.08em] uppercase"
+        >
           {profile.name}
         </a>
         <nav aria-label="Sections" className="hidden md:block">

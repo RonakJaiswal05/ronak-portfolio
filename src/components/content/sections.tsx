@@ -25,14 +25,14 @@ export function AboutContent({ as: H = "h2", showName = true }: { as?: Level; sh
           </p>
         </div>
       )}
-      <div className="text-bone/85 max-w-[65ch] space-y-4 text-[15px] leading-relaxed">
+      <div className="text-bone/85 text-body max-w-[65ch] space-y-4 leading-relaxed">
         {profile.bio.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
       <dl className="border-bone/12 bg-bone/12 grid grid-cols-3 gap-px border">
         {profile.stats.map((s) => (
-          <div key={s.label} className="bg-[#0b0b14] px-3 py-3">
+          <div key={s.label} className="bg-ink px-3 py-3">
             <dt className="text-bone/60 text-xs leading-snug">{s.label}</dt>
             <dd className="tabular text-bone mt-1 font-mono text-xl">{s.value}</dd>
           </div>
@@ -77,12 +77,12 @@ export function ProjectContent({
         <p className="text-bone/80 mt-3 text-base [text-wrap:pretty]">{project.tagline}</p>
       </div>
       {plate && <ProjectPlate project={project} />}
-      <div className="text-bone/85 max-w-[65ch] space-y-3 text-[15px] leading-relaxed">
+      <div className="text-bone/85 text-body max-w-[65ch] space-y-3 leading-relaxed">
         {project.summary.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
-      <ul className="text-bone/85 space-y-2 text-[15px] leading-relaxed">
+      <ul className="text-bone/85 text-body space-y-2 leading-relaxed">
         {project.highlights.map((h) => (
           <li key={h} className="flex gap-3">
             <span aria-hidden className="bg-amber mt-[0.7em] h-px w-3 shrink-0" />
@@ -125,7 +125,7 @@ export function SkillsContent({ as: H = "h2", showTitle = true }: { as?: Level; 
           <H className="font-display text-bone text-2xl leading-[1.1] font-semibold tracking-[-0.02em] sm:text-3xl">
             Skills
           </H>
-          <p className="text-bone/75 mt-2 max-w-[60ch] text-[15px]">
+          <p className="text-bone/75 text-body mt-2 max-w-[60ch]">
             Every asteroid out there is one of these. Fly the belt to see them up close.
           </p>
         </div>
@@ -175,7 +175,7 @@ export function ExperienceContent({ as: H = "h2", showTitle = true }: { as?: Lev
             <R className="text-bone mt-1 text-base font-semibold">
               {role.title} <span className="text-bone/70 font-normal">· {role.company}</span>
             </R>
-            <ul className="text-bone/80 mt-2 max-w-[65ch] space-y-1.5 text-[15px] leading-relaxed">
+            <ul className="text-bone/80 text-body mt-2 max-w-[65ch] space-y-1.5 leading-relaxed">
               {role.points.map((p) => (
                 <li key={p}>{p}</li>
               ))}
@@ -217,7 +217,7 @@ export function ContactContent({ as: H = "h2", showTitle = true }: { as?: Level;
           <H className="font-display text-bone text-2xl leading-[1.1] font-semibold tracking-[-0.02em] sm:text-3xl">
             Get in touch
           </H>
-          <p className="text-bone/75 mt-2 max-w-[60ch] text-[15px]">
+          <p className="text-bone/75 text-body mt-2 max-w-[60ch]">
             Building a store, fixing one that doesn’t convert, or hiring? Send a message and I’ll reply within
             a day or two.
           </p>
@@ -259,7 +259,7 @@ export function SecretContent({ as: H = "h2" }: { as?: Level }) {
         {portfolio.secret.title}
       </H>
       <Meta>{portfolio.secret.name} · not on any chart</Meta>
-      <p className="text-bone/85 max-w-[60ch] text-[15px] leading-relaxed">{portfolio.secret.fact}</p>
+      <p className="text-bone/85 text-body max-w-[60ch] leading-relaxed">{portfolio.secret.fact}</p>
       <p className="text-bone/60 text-sm">Thanks for exploring this far. That curiosity is worth an email.</p>
       <ActionLink variant="primary" href={`mailto:${profile.email}?subject=Found%20${portfolio.secret.name}`}>
         Say hi

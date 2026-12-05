@@ -50,7 +50,7 @@ function Readouts() {
   }, []);
 
   return (
-    <dl className="tabular text-bone/60 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-mono text-[11px]">
+    <dl className="tabular glass text-bone/70 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 px-3 py-2 font-mono text-xs">
       <dt>VEL</dt>
       <dd className="text-bone">
         <span ref={speed}>0.0</span> km/s
@@ -63,7 +63,7 @@ function Readouts() {
         <span ref={coords}>+000 +000 +000</span>
       </dd>
       <dt>NEAR</dt>
-      <dd className="text-bone/85 max-w-[16ch] truncate sm:max-w-none">
+      <dd className="text-bone/85">
         <span ref={nearest}>—</span>
       </dd>
     </dl>
@@ -96,6 +96,20 @@ function IconButton({
   );
 }
 
+/**
+ * Announces autopilot changes. Always mounted (an empty live region that later
+ * gains text is announced reliably; one that appears with its text often isn't).
+ */
+function AutopilotAnnouncer() {
+  const target = useOrbit((s) => (s.autopilotTarget ? BODY_BY_ID.get(s.autopilotTarget) : null));
+  const touring = useOrbit((s) => s.touring);
+  return (
+    <p role="status" className="sr-only">
+      {target ? `${touring ? "Tour" : "Autopilot"} en route to ${target.label}` : ""}
+    </p>
+  );
+}
+
 /** "Press E to land" when something is in range, otherwise the tour call to action. */
 function CenterPrompt() {
   const nearbyId = useOrbit((s) => s.nearbyId);
@@ -112,7 +126,7 @@ function CenterPrompt() {
 
   if (target) {
     return (
-      <div className="glass brackets flex items-center gap-4 px-4 py-2.5" role="status">
+      <div className="glass brackets flex items-center gap-4 px-4 py-2.5">
         <Navigation aria-hidden className="text-amber size-4 animate-pulse" />
         <p className="text-bone/85 text-sm">
           {touring ? "Tour" : "Autopilot"} · en route to <span className="text-bone">{target.label}</span>
@@ -153,7 +167,7 @@ function CenterPrompt() {
         audio.cue("engage");
         startTour();
       }}
-      className="bg-amber text-void inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-medium whitespace-nowrap shadow-[0_10px_40px_-10px_rgb(255_179_92/0.6)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
+      className="bg-amber text-void hover:bg-amber-hover inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-medium whitespace-nowrap shadow-[0_10px_40px_-10px_rgb(255_179_92/0.6)] transition-[background-color,transform] duration-200 active:scale-[0.98]"
     >
       <Navigation aria-hidden className="size-4" />
       Start autopilot tour
@@ -179,7 +193,7 @@ export function Hud({ onClassic }: { onClassic: () => void }) {
         className="brackets pointer-events-none fixed inset-3 z-10 [--bracket:rgb(239_230_214/0.28)] sm:inset-4"
       />
 
-      <header className="fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-6">
+      <header className="from-void/70 pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-3 bg-linear-to-b to-transparent p-4 pb-10 sm:p-6 sm:pb-12">
         <div
           className={`min-w-0 transition-[opacity,filter] duration-700 ease-[var(--ease-out-expo)] ${
             titleVisible ? "opacity-0 blur-sm" : "opacity-100"
@@ -193,7 +207,7 @@ export function Hud({ onClassic }: { onClassic: () => void }) {
           </p>
           <p className="text-bone/60 mt-0.5 hidden text-xs sm:block">{profile.headline}</p>
         </div>
-        <div className="flex shrink-0 flex-wrap justify-end gap-2">
+        <div className="pointer-events-auto flex shrink-0 flex-wrap justify-end gap-2">
           <IconButton
             label="Projects"
             pressed={indexOpen}
@@ -221,19 +235,23 @@ export function Hud({ onClassic }: { onClassic: () => void }) {
         </div>
       </header>
 
+      <AutopilotAnnouncer />
+      {/* Three columns so the prompt can never overlap the readouts or radar.
+          Below md the prompt takes its own row above them. */}
       <div
-        className={`pointer-events-none fixed inset-x-0 bottom-0 z-20 flex items-end justify-between gap-3 p-4 transition-[opacity,filter] duration-700 ease-[var(--ease-out-expo)] sm:p-6 ${
+        className={`pointer-events-none fixed inset-x-0 bottom-0 z-20 grid grid-cols-[1fr_auto_1fr] items-end gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] transition-[opacity,filter] duration-700 ease-[var(--ease-out-expo)] sm:p-6 ${
           landedId ? "opacity-0 blur-sm [&_*]:!pointer-events-none" : "opacity-100"
         }`}
         inert={!!landedId}
       >
-        <div className="pointer-events-auto hidden sm:block">
+        {/* Readouts are for mouse/keyboard pilots; on touch the thumbstick owns that corner. */}
+        <div className="pointer-events-auto col-start-1 hidden self-end justify-self-start sm:pointer-fine:block">
           <Readouts />
         </div>
-        <div className="pointer-events-auto absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 max-sm:bottom-[168px]">
+        <div className="pointer-events-auto col-start-2 justify-self-center max-md:col-span-3 max-md:col-start-1 max-md:row-start-1">
           <CenterPrompt />
         </div>
-        <div className="pointer-events-auto ml-auto">
+        <div className="pointer-events-auto col-start-3 justify-self-end">
           <Radar />
         </div>
       </div>

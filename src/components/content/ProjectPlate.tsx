@@ -17,7 +17,7 @@ export function ProjectPlate({ project }: { project: Project }) {
       className="border-bone/12 overflow-hidden border"
       aria-label={`${project.name} preview placeholder`}
     >
-      <div className="border-bone/10 flex items-center gap-2 border-b bg-[#0d0d16] px-3 py-2">
+      <div className="border-bone/10 bg-ink flex items-center gap-2 border-b px-3 py-2">
         <span aria-hidden className="flex gap-1.5">
           <span className="bg-bone/20 size-2 rounded-full" />
           <span className="bg-bone/20 size-2 rounded-full" />

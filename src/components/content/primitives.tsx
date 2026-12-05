@@ -21,7 +21,7 @@ export function ActionLink({ variant = "ghost", external, className = "", childr
     "group inline-flex min-h-11 items-center gap-2 px-4 text-sm font-medium transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.98]";
   const look =
     variant === "primary"
-      ? "bg-amber text-void hover:bg-[#ffc47e]"
+      ? "bg-amber text-void hover:bg-amber-hover"
       : "border border-bone/25 text-bone hover:border-bone/60 hover:bg-bone/[0.06]";
   return (
     <a

@@ -3,6 +3,7 @@
 import gsap from "gsap";
 import { useEffect } from "react";
 import { audio } from "@/lib/audio";
+import { isFlightContext } from "@/lib/input";
 import { runtime } from "@/lib/runtime";
 import { useOrbit } from "@/lib/store";
 
@@ -20,7 +21,8 @@ const KONAMI = [
 ];
 
 /**
- * Global keys in 3D mode: E land, Esc leave / close, T tour, M mute.
+ * Keys in 3D mode: E land, Esc leave / close, T tour, M mute. Esc works
+ * anywhere; the letters only while the flight view has focus.
  * Also listens for the Konami code, which earns a barrel roll.
  */
 export function Shortcuts() {
@@ -31,6 +33,8 @@ export function Shortcuts() {
       if (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName)) return;
       const s = useOrbit.getState();
       if (s.mode !== "3d" || s.phase !== "flight") return;
+      // Escape works from anywhere; every other key only from the flight view.
+      if (e.code !== "Escape" && !isFlightContext(e.target)) return;
 
       konami = e.code === KONAMI[konami] ? konami + 1 : e.code === KONAMI[0] ? 1 : 0;
       if (konami === KONAMI.length) {

@@ -5,6 +5,7 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useState } from "react";
 import { HalfFloatType, WebGLRenderTarget } from "three";
 import { startDirector } from "@/lib/director";
+import { focusFlight } from "@/lib/input";
 import { pendingLoads } from "@/lib/loadTasks";
 import { fallBackToClassic, switchMode } from "@/lib/mode";
 import { runtime } from "@/lib/runtime";
@@ -113,6 +114,12 @@ export default function OrbitApp() {
 
   useEffect(() => startDirector(), []);
 
+  // Intro controls go inert during the warp, so hand focus to the flight view.
+  useEffect(() => {
+    if (phase === "flight" && (!document.activeElement || document.activeElement === document.body))
+      focusFlight();
+  }, [phase]);
+
   // Labels are drawn with the page fonts, so make sure they're loaded first.
   useEffect(() => {
     useOrbit.getState().setLoad(0.25, "Loading type…");
@@ -142,7 +149,15 @@ export default function OrbitApp() {
 
   return (
     <>
-      <div ref={setSurface} className="bg-void fixed inset-0 touch-none select-none" aria-hidden>
+      <div
+        ref={setSurface}
+        // The flight view: focusable so the keyboard has somewhere to fly from.
+        tabIndex={-1}
+        role="application"
+        aria-roledescription="flight view"
+        aria-label="Solar system. W A S D or arrow keys to fly, E to land when in range, T for the autopilot tour, M to mute. Use the Projects button for a list of destinations."
+        className="bg-void fixed inset-0 touch-none select-none"
+      >
         {fontsReady && (
           <Canvas
             flat

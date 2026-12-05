@@ -20,9 +20,23 @@ const KEYS = {
 
 const held = new Set<string>();
 
-function isTyping(target: EventTarget | null) {
-  const el = target as HTMLElement | null;
-  return !!el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
+/** The focusable flight view (registered by `attachFlightInput`). */
+let flightSurface: HTMLElement | null = null;
+
+/** Move focus to the flight view, e.g. when a panel closes or the warp ends. */
+export function focusFlight() {
+  flightSurface?.focus({ preventScroll: true });
+}
+
+/**
+ * Flight keys and single-letter shortcuts only apply while the flight view
+ * (or nothing in particular) has focus. A focused button keeps Space/Enter,
+ * an open panel keeps its arrow keys, and shortcuts can't fire by accident
+ * from elsewhere on the page (WCAG 2.1.4).
+ */
+export function isFlightContext(target: EventTarget | null) {
+  if (!target || target === document.body || target === document.documentElement) return true;
+  return !!flightSurface && flightSurface.contains(target as Node);
 }
 
 function sync() {
@@ -36,11 +50,12 @@ function sync() {
 
 /** Attach flight listeners. `surface` receives drag-to-steer. Returns a cleanup function. */
 export function attachFlightInput(surface: HTMLElement) {
+  flightSurface = surface;
   const onKeyDown = (e: KeyboardEvent) => {
-    if (isTyping(e.target) || e.metaKey || e.altKey) return;
+    if (!isFlightContext(e.target) || e.metaKey || e.altKey) return;
     const flightKey = Object.values(KEYS).some((codes) => codes.includes(e.code));
     if (!flightKey) return;
-    // Space and arrows would otherwise scroll or activate focused buttons.
+    // Space and arrows would otherwise scroll the page.
     if (e.code.startsWith("Arrow") || e.code === "Space") e.preventDefault();
     held.add(e.code);
     sync();

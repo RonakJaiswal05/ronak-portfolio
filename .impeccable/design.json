@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:00:00Z",
+  "title": "Design System: Orbit",
+  "extensions": {
+    "colorMeta": {
+      "void": { "role": "neutral", "displayName": "Void", "canonical": "#05060b", "tonalRamp": ["#020205", "#05060b", "#0b0c14", "#14161f", "#22242e", "#3a3c47", "#5e606b", "#9a9ca6"] },
+      "ink": { "role": "neutral", "displayName": "Instrument Ink", "canonical": "#0b0c14", "tonalRamp": ["#05060b", "#0b0c14", "#12131d", "#1b1c28", "#2a2b38", "#43444f", "#686973", "#a1a2aa"] },
+      "nebula-ultramarine": { "role": "tertiary", "displayName": "Nebula Ultramarine", "canonical": "#141a4a", "tonalRamp": ["#090c26", "#141a4a", "#202870", "#313b94", "#4b55b3", "#717acb", "#a0a6df", "#d3d6f1"] },
+      "nebula-violet": { "role": "tertiary", "displayName": "Nebula Violet", "canonical": "#3a1d5c", "tonalRamp": ["#1d0e30", "#3a1d5c", "#512a7f", "#6a3d9e", "#8659b8", "#a580ce", "#c6ace2", "#e6d9f2"] },
+      "bone": { "role": "neutral", "displayName": "Bone", "canonical": "#efe6d6", "tonalRamp": ["#2a2722", "#4a453d", "#6e675c", "#948b7d", "#b8ae9f", "#d6ccbc", "#efe6d6", "#fff8ee"] },
+      "solar-amber": { "role": "primary", "displayName": "Solar Amber", "canonical": "#ffb35c", "tonalRamp": ["#4a2a06", "#7a4610", "#a9631c", "#d6852f", "#ffb35c", "#ffc47e", "#ffd9aa", "#fff0dc"] },
+      "solar-amber-hover": { "role": "primary", "displayName": "Pale Amber", "canonical": "#ffc47e", "tonalRamp": ["#4a2a06", "#7a4610", "#a9631c", "#d6852f", "#ffb35c", "#ffc47e", "#ffd9aa", "#fff0dc"] },
+      "flare": { "role": "secondary", "displayName": "Flare", "canonical": "#ff6a2a", "tonalRamp": ["#3d1203", "#6b2208", "#9c340f", "#cc4818", "#ff6a2a", "#ff8f5e", "#ffb894", "#ffe1d1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name only: classic hero h1 and the 3D title card. Uppercase, one word per line." },
+      "headline": { "displayName": "Headline", "purpose": "Classic section titles, sentence case." },
+      "title": { "displayName": "Title", "purpose": "Panel and content-block headings; 1.5rem at base, 1.875rem from sm." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "The name in the HUD and classic header; uppercase, tracked 0.08em." },
+      "body": { "displayName": "Body", "purpose": "Prose in panels and sections, max 65ch." },
+      "body-lead": { "displayName": "Lead", "purpose": "Headline and tagline lines under the name or a title." },
+      "label": { "displayName": "Label", "purpose": "Buttons, list item names, subsection labels." },
+      "data": { "displayName": "Data", "purpose": "Measured or literal values only: dates, domains, badges, percentages." },
+      "readout": { "displayName": "Readout", "purpose": "HUD VEL / POS / NEAR readouts." }
+    },
+    "shadows": [
+      { "name": "glass-lift", "value": "0 24px 60px -20px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(239 230 214 / 0.06)", "purpose": "Every glass instrument over the 3D scene." },
+      { "name": "amber-underglow", "value": "0 10px 40px -10px rgb(255 179 92 / 0.6)", "purpose": "The round in-flight call to action only (0.7 on Engage)." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default for entrances, panel resolve, fades, progress." },
+      { "name": "ease-in-out-expo", "value": "cubic-bezier(0.87, 0, 0.13, 1)", "purpose": "Long camera arcs between bodies." },
+      { "name": "state", "value": "200ms ease-out", "purpose": "Hover and press color/border changes; press scales to 0.98." },
+      { "name": "panel-resolve", "value": "700ms ease-out-expo, 900ms delay after landing", "purpose": "Blur-to-sharp dock with a 6px slide; 300ms out." },
+      { "name": "letter-in", "value": "1100ms ease-out-expo, 45ms stagger", "purpose": "Title card name reveal from 14px blur." },
+      { "name": "toast-in", "value": "600ms ease-out-expo", "purpose": "Achievement toast drop from 6px blur." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single amber action on the page or in the panel. Square.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">See the work</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; background: #ffb35c; color: #05060b; font: 500 14px/1 Onest, system-ui, sans-serif; text-decoration: none; border: 0; border-radius: 0; transition: background-color 200ms ease-out, transform 200ms ease-out; } .ds-btn-primary:hover { background: #ffc47e; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 1.5px solid #ffb35c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Every secondary action. Hairline edge that strengthens on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Résumé <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; background: transparent; color: #efe6d6; border: 1px solid rgb(239 230 214 / 0.25); border-radius: 0; font: 500 14px/1 Onest, system-ui, sans-serif; text-decoration: none; transition: background-color 200ms ease-out, border-color 200ms ease-out, transform 200ms ease-out; } .ds-btn-ghost svg { transition: transform 200ms; } .ds-btn-ghost:hover { border-color: rgb(239 230 214 / 0.6); background: rgb(239 230 214 / 0.06); } .ds-btn-ghost:hover svg { transform: translate(2px, -2px); } .ds-btn-ghost:active { transform: scale(0.98); } .ds-btn-ghost:focus-visible { outline: 1.5px solid #ffb35c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Flight Button",
+      "kind": "button",
+      "refersTo": "button-flight",
+      "description": "The one round amber action floating over the 3D scene (Engage, Start autopilot tour).",
+      "html": "<button class=\"ds-btn-flight\" type=\"button\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg>Start autopilot tour</button>",
+      "css": ".ds-btn-flight { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; background: #ffb35c; color: #05060b; border: 0; border-radius: 9999px; font: 500 14px/1 Onest, system-ui, sans-serif; white-space: nowrap; box-shadow: 0 10px 40px -10px rgb(255 179 92 / 0.6); cursor: pointer; transition: background-color 200ms ease-out, transform 200ms ease-out; } .ds-btn-flight:hover { background: #ffc47e; } .ds-btn-flight:active { transform: scale(0.98); } .ds-btn-flight:focus-visible { outline: 1.5px solid #ffb35c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Glass Instrument",
+      "kind": "card",
+      "description": "Smoked glass with hairline and cut corner brackets: the container for every 3D instrument.",
+      "html": "<div class=\"ds-glass\"><p class=\"ds-glass-title\">Land on Furniturewalla</p><p class=\"ds-glass-body\">Shopify store · live</p></div>",
+      "css": ".ds-glass { position: relative; padding: 12px 20px; color: #efe6d6; background: linear-gradient(180deg, rgb(14 14 24 / 0.72), rgb(8 8 16 / 0.62)); backdrop-filter: blur(22px) saturate(1.25); -webkit-backdrop-filter: blur(22px) saturate(1.25); border: 1px solid rgb(239 230 214 / 0.14); border-radius: 0; box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(239 230 214 / 0.06); transition: border-color 200ms; } .ds-glass:hover { border-color: rgb(255 179 92 / 0.6); } .ds-glass::after { content: ''; position: absolute; inset: -1px; pointer-events: none; --b: rgb(239 230 214 / 0.55); background: linear-gradient(var(--b), var(--b)) top left / 12px 1px no-repeat, linear-gradient(var(--b), var(--b)) top left / 1px 12px no-repeat, linear-gradient(var(--b), var(--b)) top right / 12px 1px no-repeat, linear-gradient(var(--b), var(--b)) top right / 1px 12px no-repeat, linear-gradient(var(--b), var(--b)) bottom left / 12px 1px no-repeat, linear-gradient(var(--b), var(--b)) bottom left / 1px 12px no-repeat, linear-gradient(var(--b), var(--b)) bottom right / 12px 1px no-repeat, linear-gradient(var(--b), var(--b)) bottom right / 1px 12px no-repeat; } .ds-glass-title { margin: 0; font: 500 14px/1.4 Onest, system-ui, sans-serif; } .ds-glass-body { margin: 2px 0 0; font: 400 12px/1.4 Onest, system-ui, sans-serif; color: rgb(239 230 214 / 0.55); }"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Square mono tag for tech and skills, with an optional planet-tint dot.",
+      "html": "<span class=\"ds-badge\"><span class=\"ds-badge-dot\"></span>Shopify Liquid</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid color-mix(in oklab, #ffb35c 40%, transparent); background: rgb(239 230 214 / 0.04); color: rgb(239 230 214 / 0.8); font: 400 12px/1.3 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.025em; border-radius: 0; } .ds-badge-dot { width: 6px; height: 6px; border-radius: 9999px; background: #ffb35c; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square field on ink; border turns amber on focus.",
+      "html": "<label class=\"ds-field\"><span>Name</span><input placeholder=\"Your name\"></label>",
+      "css": ".ds-field { display: block; } .ds-field span { display: block; margin-bottom: 6px; font: 400 14px/1.4 Onest, system-ui, sans-serif; color: rgb(239 230 214 / 0.8); } .ds-field input { width: 100%; padding: 10px 12px; background: rgb(10 10 18 / 0.7); border: 1px solid rgb(239 230 214 / 0.18); border-radius: 0; color: #efe6d6; caret-color: #ffb35c; font: 400 15px/1.4 Onest, system-ui, sans-serif; transition: border-color 200ms; } .ds-field input::placeholder { color: rgb(239 230 214 / 0.4); } .ds-field input:hover { border-color: rgb(239 230 214 / 0.35); } .ds-field input:focus { outline: none; border-color: #ffb35c; }"
+    },
+    {
+      "name": "Classic Header",
+      "kind": "nav",
+      "description": "Wordmark, quiet section links, ghost Launch 3D.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">Ronak Jaiswal</a><nav><a href=\"#\">Work</a><a href=\"#\">About</a><a href=\"#\">Contact</a></nav><button class=\"ds-nav-launch\" type=\"button\">Launch 3D</button></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px; background: #05060b; color: #efe6d6; } .ds-nav-mark { color: #efe6d6; text-decoration: none; font: 600 14px/1 Unbounded, 'Arial Narrow', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; } .ds-nav nav { display: flex; gap: 24px; } .ds-nav nav a { color: rgb(239 230 214 / 0.7); text-decoration: none; font: 400 14px/1 Onest, system-ui, sans-serif; transition: color 200ms; } .ds-nav nav a:hover { color: #efe6d6; } .ds-nav-launch { min-height: 44px; padding: 0 16px; background: transparent; color: #efe6d6; border: 1px solid rgb(239 230 214 / 0.25); border-radius: 0; font: 500 14px/1 Onest, system-ui, sans-serif; transition: border-color 200ms, background-color 200ms; } .ds-nav-launch:hover { border-color: rgb(239 230 214 / 0.6); background: rgb(239 230 214 / 0.06); } .ds-nav a:focus-visible, .ds-nav-launch:focus-visible { outline: 1.5px solid #ffb35c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Data Readout",
+      "kind": "custom",
+      "description": "HUD readout: mono labels at bone/60, tabular values, amber velocity bar.",
+      "html": "<dl class=\"ds-readout\"><dt>VEL</dt><dd>12.4 km/s<span class=\"ds-readout-bar\"><span></span></span></dd><dt>POS</dt><dd>+012 −004 +130</dd></dl>",
+      "css": ".ds-readout { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; font: 400 11px/1.4 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; color: rgb(239 230 214 / 0.6); } .ds-readout dd { margin: 0; color: #efe6d6; } .ds-readout-bar { display: block; margin-top: 4px; width: 96px; height: 1px; background: rgb(239 230 214 / 0.15); } .ds-readout-bar span { display: block; height: 1px; width: 60%; background: #ffb35c; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The 70mm Cockpit",
+    "overview": "Orbit is shot like a frame from a space film and operated like a ship's instrument panel. The light source is a real star, so the whole world is warm: bone-white ink and solar amber against a near-black void and deep ultramarine nebula. It deliberately avoids the near-black-plus-cyan-glow sci-fi default; there is no cyan anywhere in the interface layer.\n\nEvery piece of UI is an instrument laid over a live scene: smoked glass with a hairline edge and cut corner brackets, square-cornered, never a rounded card. Type does three distinct jobs: a wide, heavy display face for the name and section titles, a quiet humanist sans for reading and controls, and a monospace reserved for measured things (velocity, coordinates, dates, counts). Motion is exponential and continuous: things resolve from blur, decelerate hard, and never snap.\n\nThe same system carries two surfaces. The 3D view is the cockpit (fixed HUD, screen-edge brackets, docked dossier panel). The classic view is the same ink, type and primitives laid out as a flat, fast reading page on the void, with hairline dividers in place of glass.",
+    "keyCharacteristics": [
+      "Warm star-lit palette on void: bone ink at stepped opacities, one amber signal.",
+      "Square corners everywhere; the only round forms are status dots and the in-flight call to action.",
+      "Smoked glass plus corner brackets is the container; plain hairlines on the flat classic page.",
+      "Mono type only for measured data, always tabular with slashed zero.",
+      "Exponential ease-out, blur-to-sharp entrances, 200ms state transitions."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Amber marks exactly one thing per view: the primary action, the active target, or measured progress. Two amber buttons never sit side by side; the second action is a ghost.", "section": "colors" },
+      { "name": "The Warm Light Rule", "body": "Interface color comes from the star (bone, amber, flare). Cold hues stay in the background as depth, or in the small identity dots that color-code planets and skill groups; no cyan, no blue text, no blue glow on controls.", "section": "colors" },
+      { "name": "The Opacity Ink Rule", "body": "Hierarchy in text and lines is bone at a lower opacity, not a new grey.", "section": "colors" },
+      { "name": "The Measured Mono Rule", "body": "JetBrains Mono appears only on things that are measured or literal: numbers, dates, coordinates, domains, key caps, tech names. Never on prose, never as a heading decoration.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every mono number uses tabular, slashed-zero figures so readouts don't jitter as they tick.", "section": "typography" },
+      { "name": "The Functional Blur Rule", "body": "Blur exists to keep text legible over a moving scene. Glass is used only over the live 3D scene; the flat classic page never gets glass.", "section": "elevation" },
+      { "name": "The Bracket, Not Radius Rule", "body": "An instrument is marked by cut corner brackets, never by rounded corners.", "section": "shapes" },
+      { "name": "The Flight Pill Rule", "body": "Round is reserved for the one amber action floating over the scene (Engage, Start autopilot tour). Every other button, including amber ones on the page or in the panel, is square.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do use bone at stepped opacities (100 / 85 / 70 / 60 / 55) for every level of text and every hairline.",
+      "Do frame every 3D instrument as glass plus corner brackets with 0 radius.",
+      "Do keep one amber signal per view and make every second action a ghost.",
+      "Do set measured values in JetBrains Mono with tabular, slashed-zero figures.",
+      "Do move with `ease-out-expo` (cubic-bezier(0.16, 1, 0.3, 1)): 200ms for state, 500–900ms for blur-to-sharp entrances; collapse to near-instant under reduced motion.",
+      "Do keep tap targets at least 40px (44px for page buttons)."
+    ],
+    "donts": [
+      "Don't introduce cyan, neon blue or any cold hue on text, borders or controls; per-planet and per-skill-group identity colors live only in 6–12px dots.",
+      "Don't round containers or page buttons; the pill is for the single in-flight action only.",
+      "Don't use glass or backdrop blur on the flat classic page.",
+      "Don't set prose, headings or decorative labels in mono.",
+      "Don't add drop shadows to flat-page elements; separate with hairlines.",
+      "Don't let anything snap: no linear or default ease on entrances."
+    ]
+  }
+}
