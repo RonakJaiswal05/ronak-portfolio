@@ -174,7 +174,11 @@ export function Planet({ body, growIn = false }: { body: Body; growIn?: boolean 
     moonGroup.current?.children.forEach((child, i) => {
       const m = moons[i];
       const a = m.phase + t * m.speed;
-      child.position.set(Math.cos(a) * m.distance, Math.sin(a) * m.distance * m.tilt, Math.sin(a) * m.distance);
+      child.position.set(
+        Math.cos(a) * m.distance,
+        Math.sin(a) * m.distance * m.tilt,
+        Math.sin(a) * m.distance,
+      );
       child.rotation.y += dt * 0.2;
     });
   });
@@ -184,23 +188,23 @@ export function Planet({ body, growIn = false }: { body: Body; growIn?: boolean 
   return (
     <group ref={orbit}>
       <group ref={inner}>
-      <group rotation={[0, 0, look.tilt ?? 0]}>
-        <mesh ref={surface} scale={radius} material={materials.surface} geometry={SPHERE_MID} />
-        {materials.clouds && (
-          <mesh ref={clouds} scale={radius * 1.015} material={materials.clouds} geometry={SHELL} />
-        )}
-        <mesh scale={radius * 1.16} material={materials.atmosphere} geometry={SHELL} />
-        {materials.ring && (
-          <mesh rotation={[Math.PI / 2 + (look.rings?.tilt ?? 0), 0, 0]} material={materials.ring}>
-            <ringGeometry args={[radius * 1.45, radius * 2.5, 160, 1]} />
-          </mesh>
-        )}
-      </group>
-      <group ref={moonGroup}>
-        {moons.map((m, i) => (
-          <mesh key={i} geometry={m.geometry} material={m.material} scale={m.size} />
-        ))}
-      </group>
+        <group rotation={[0, 0, look.tilt ?? 0]}>
+          <mesh ref={surface} scale={radius} material={materials.surface} geometry={SPHERE_MID} />
+          {materials.clouds && (
+            <mesh ref={clouds} scale={radius * 1.015} material={materials.clouds} geometry={SHELL} />
+          )}
+          <mesh scale={radius * 1.16} material={materials.atmosphere} geometry={SHELL} />
+          {materials.ring && (
+            <mesh rotation={[Math.PI / 2 + (look.rings?.tilt ?? 0), 0, 0]} material={materials.ring}>
+              <ringGeometry args={[radius * 1.45, radius * 2.5, 160, 1]} />
+            </mesh>
+          )}
+        </group>
+        <group ref={moonGroup}>
+          {moons.map((m, i) => (
+            <mesh key={i} geometry={m.geometry} material={m.material} scale={m.size} />
+          ))}
+        </group>
       </group>
       <Label
         title={body.label}

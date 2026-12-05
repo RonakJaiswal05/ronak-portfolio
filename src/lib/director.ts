@@ -21,7 +21,12 @@ export function startDirector() {
       if (state.landedId) {
         const body = BODY_BY_ID.get(state.landedId);
         if (body) {
-          bodyPosition(body, runtime.time, runtime.landing.anchor, body.kind === "belt" ? runtime.ship.position : undefined);
+          bodyPosition(
+            body,
+            runtime.time,
+            runtime.landing.anchor,
+            body.kind === "belt" ? runtime.ship.position : undefined,
+          );
         }
         runtime.landing.targetId = state.landedId;
         gsap.to(runtime.landing, { progress: 1, duration: 2.4, ease: "expo.inOut", overwrite: true });

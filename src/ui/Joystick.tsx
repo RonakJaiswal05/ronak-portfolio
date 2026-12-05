@@ -61,11 +61,11 @@ export function Joystick() {
       onPointerUp={release}
       onPointerCancel={release}
     >
-      <div aria-hidden className="absolute inset-3 rounded-full border border-bone/10" />
+      <div aria-hidden className="border-bone/10 absolute inset-3 rounded-full border" />
       <div
         ref={knob}
         aria-hidden
-        className="size-12 rounded-full border border-amber/70 bg-amber/20 transition-transform duration-75"
+        className="border-amber/70 bg-amber/20 size-12 rounded-full border transition-transform duration-75"
       />
     </div>
   );

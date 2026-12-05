@@ -5,7 +5,11 @@ import { portfolio } from "@/content/portfolio";
 import { MODE_SCRIPT } from "@/lib/mode";
 import "./globals.css";
 
-const display = Unbounded({ variable: "--font-display", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const display = Unbounded({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
 const body = Onest({ variable: "--font-body", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"] });
 
@@ -43,7 +47,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-mode is set by MODE_SCRIPT before hydration, hence suppressHydrationWarning.
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <Script id="orbit-mode" strategy="beforeInteractive">
           {MODE_SCRIPT}

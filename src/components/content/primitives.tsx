@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 export function Badge({ children, tint }: { children: ReactNode; tint?: string }) {
   return (
     <span
-      className="inline-flex items-center gap-1.5 border border-bone/15 bg-bone/[0.04] px-2 py-1 font-mono text-[11px] tracking-wide text-bone/80"
+      className="border-bone/15 bg-bone/[0.04] text-bone/80 inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[11px] tracking-wide"
       style={tint ? { borderColor: `color-mix(in oklab, ${tint} 40%, transparent)` } : undefined}
     >
       {tint && <span aria-hidden className="size-1.5 rounded-full" style={{ background: tint }} />}
@@ -43,5 +43,5 @@ export function ActionLink({ variant = "ghost", external, className = "", childr
 
 /** Small measured label: dates, counts, coordinates. Not a heading decoration. */
 export function Meta({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`font-mono text-xs tracking-wide text-bone/60 ${className}`}>{children}</p>;
+  return <p className={`text-bone/60 font-mono text-xs tracking-wide ${className}`}>{children}</p>;
 }

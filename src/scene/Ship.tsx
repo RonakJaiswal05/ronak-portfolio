@@ -105,7 +105,13 @@ function wingGeometry() {
   shape.lineTo(2.05, 1.25);
   shape.lineTo(0.3, 1.15);
   shape.closePath();
-  const geometry = new ExtrudeGeometry(shape, { depth: 0.06, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.02, bevelSegments: 1 });
+  const geometry = new ExtrudeGeometry(shape, {
+    depth: 0.06,
+    bevelEnabled: true,
+    bevelSize: 0.03,
+    bevelThickness: 0.02,
+    bevelSegments: 1,
+  });
   geometry.rotateX(Math.PI / 2);
   return geometry;
 }
@@ -222,10 +228,20 @@ export const Ship = forwardRef<Group>(function Ship(_, ref) {
           </mesh>
           {/* Wings, mirrored */}
           <mesh geometry={assets.wing} material={assets.hullMaterial} position={[0, -0.02, -0.2]} />
-          <mesh geometry={assets.wing} material={assets.hullMaterial} position={[0, -0.02, -0.2]} scale={[-1, 1, 1]} />
+          <mesh
+            geometry={assets.wing}
+            material={assets.hullMaterial}
+            position={[0, -0.02, -0.2]}
+            scale={[-1, 1, 1]}
+          />
           {/* Wingtip fins */}
           {[-1, 1].map((side) => (
-            <mesh key={side} material={assets.darkMaterial} position={[side * 2.02, 0.18, 0.95]} rotation={[0.25, 0, 0]}>
+            <mesh
+              key={side}
+              material={assets.darkMaterial}
+              position={[side * 2.02, 0.18, 0.95]}
+              rotation={[0.25, 0, 0]}
+            >
               <boxGeometry args={[0.05, 0.42, 0.55]} />
             </mesh>
           ))}
@@ -256,7 +272,12 @@ export const Ship = forwardRef<Group>(function Ship(_, ref) {
         </group>
       </group>
       {/* The trail lives in world space so it streams behind the ship. */}
-      <points ref={trail} geometry={assets.trailGeometry} material={assets.trailMaterial} frustumCulled={false} />
+      <points
+        ref={trail}
+        geometry={assets.trailGeometry}
+        material={assets.trailMaterial}
+        frustumCulled={false}
+      />
     </>
   );
 });

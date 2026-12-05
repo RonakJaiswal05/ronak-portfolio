@@ -38,7 +38,9 @@ class OrbitAudio {
       void this.ctx.resume();
       return;
     }
-    const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const Ctor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) return;
     const ctx = new Ctor();
     this.ctx = ctx;
@@ -121,14 +123,23 @@ class OrbitAudio {
         this.tone(55, t, 3.4, 0.08, "sawtooth", 220);
         break;
       case "achievement":
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, t + i * 0.09, 0.5, 0.045, "triangle"));
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
+          this.tone(f, t + i * 0.09, 0.5, 0.045, "triangle"),
+        );
         break;
     }
   }
 
   // ── building blocks ──────────────────────────────────────────────────────
 
-  private tone(freq: number, at: number, length: number, level: number, type: OscillatorType, glideTo?: number) {
+  private tone(
+    freq: number,
+    at: number,
+    length: number,
+    level: number,
+    type: OscillatorType,
+    glideTo?: number,
+  ) {
     const ctx = this.ctx!;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();

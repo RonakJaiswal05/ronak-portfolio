@@ -66,7 +66,8 @@ function LoadTracker() {
 function DebugHandle() {
   const state = useThree();
   useEffect(() => {
-    if (process.env.NODE_ENV !== "production") Object.assign(window, { __r3f: state, __orbit: { runtime, BODIES, bodyPosition } });
+    if (process.env.NODE_ENV !== "production")
+      Object.assign(window, { __r3f: state, __orbit: { runtime, BODIES, bodyPosition } });
   }, [state]);
   return null;
 }
@@ -107,7 +108,7 @@ export default function OrbitApp() {
 
   return (
     <>
-      <div ref={setSurface} className="fixed inset-0 touch-none bg-void select-none" aria-hidden>
+      <div ref={setSurface} className="bg-void fixed inset-0 touch-none select-none" aria-hidden>
         {fontsReady && (
           <Canvas
             flat

@@ -50,12 +50,12 @@ function Readouts() {
   }, []);
 
   return (
-    <dl className="tabular grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-mono text-[11px] text-bone/60">
+    <dl className="tabular text-bone/60 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-mono text-[11px]">
       <dt>VEL</dt>
       <dd className="text-bone">
         <span ref={speed}>0.0</span> km/s
-        <span aria-hidden className="mt-1 block h-px w-24 bg-bone/15">
-          <span ref={bar} className="block h-px origin-left bg-amber transition-transform duration-100" />
+        <span aria-hidden className="bg-bone/15 mt-1 block h-px w-24">
+          <span ref={bar} className="bg-amber block h-px origin-left transition-transform duration-100" />
         </span>
       </dd>
       <dt>POS</dt>
@@ -63,7 +63,7 @@ function Readouts() {
         <span ref={coords}>+000 +000 +000</span>
       </dd>
       <dt>NEAR</dt>
-      <dd className="max-w-[16ch] truncate text-bone/85 sm:max-w-none">
+      <dd className="text-bone/85 max-w-[16ch] truncate sm:max-w-none">
         <span ref={nearest}>—</span>
       </dd>
     </dl>
@@ -89,7 +89,7 @@ function IconButton({
       aria-label={label}
       title={label}
       onMouseEnter={() => audio.cue("hover")}
-      className="glass inline-flex min-h-10 items-center gap-2 px-3 text-xs text-bone/85 transition-[color,border-color,background-color] duration-200 hover:border-bone/40 hover:text-bone"
+      className="glass text-bone/85 hover:border-bone/40 hover:text-bone inline-flex min-h-10 items-center gap-2 px-3 text-xs transition-[color,border-color,background-color] duration-200"
     >
       {children}
     </button>
@@ -113,14 +113,14 @@ function CenterPrompt() {
   if (target) {
     return (
       <div className="glass brackets flex items-center gap-4 px-4 py-2.5" role="status">
-        <Navigation aria-hidden className="size-4 animate-pulse text-amber" />
-        <p className="text-sm text-bone/85">
+        <Navigation aria-hidden className="text-amber size-4 animate-pulse" />
+        <p className="text-bone/85 text-sm">
           {touring ? "Tour" : "Autopilot"} · en route to <span className="text-bone">{target.label}</span>
         </p>
         <button
           type="button"
           onClick={() => (touring ? stopTour() : setAutopilot(null))}
-          className="inline-flex min-h-9 items-center gap-1.5 border border-bone/20 px-2.5 text-xs text-bone/75 hover:border-bone/50 hover:text-bone"
+          className="border-bone/20 text-bone/75 hover:border-bone/50 hover:text-bone inline-flex min-h-9 items-center gap-1.5 border px-2.5 text-xs"
         >
           <Square aria-hidden className="size-3" /> Take control
         </button>
@@ -132,13 +132,15 @@ function CenterPrompt() {
       <button
         type="button"
         onClick={() => land(nearby.id)}
-        className="glass brackets group flex items-center gap-3 px-5 py-3 text-left transition-colors hover:border-amber/60"
+        className="glass brackets group hover:border-amber/60 flex items-center gap-3 px-5 py-3 text-left transition-colors"
       >
-        <kbd className="hidden border border-amber/60 px-2 py-0.5 font-mono text-xs text-amber sm:inline">E</kbd>
-        <span className="text-sm text-bone/85">
+        <kbd className="border-amber/60 text-amber hidden border px-2 py-0.5 font-mono text-xs sm:inline">
+          E
+        </kbd>
+        <span className="text-bone/85 text-sm">
           <span className="sm:hidden">Tap to land on </span>
           <span className="hidden sm:inline">Land on </span>
-          <span className="font-medium text-bone">{nearby.label}</span>
+          <span className="text-bone font-medium">{nearby.label}</span>
           <span className="text-bone/55"> · {nearby.caption}</span>
         </span>
       </button>
@@ -151,7 +153,7 @@ function CenterPrompt() {
         audio.cue("engage");
         startTour();
       }}
-      className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-amber px-6 text-sm font-medium text-void shadow-[0_10px_40px_-10px_rgb(255_179_92/0.6)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
+      className="bg-amber text-void inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-medium shadow-[0_10px_40px_-10px_rgb(255_179_92/0.6)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
     >
       <Navigation aria-hidden className="size-4" />
       Start autopilot tour
@@ -172,7 +174,10 @@ export function Hud({ onClassic }: { onClassic: () => void }) {
   return (
     <>
       {/* Screen-edge brackets: the cockpit frame. */}
-      <div aria-hidden className="brackets pointer-events-none fixed inset-3 z-10 [--bracket:rgb(239_230_214/0.28)] sm:inset-4" />
+      <div
+        aria-hidden
+        className="brackets pointer-events-none fixed inset-3 z-10 [--bracket:rgb(239_230_214/0.28)] sm:inset-4"
+      />
 
       <header className="fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-6">
         <div
@@ -180,10 +185,10 @@ export function Hud({ onClassic }: { onClassic: () => void }) {
             titleVisible ? "opacity-0 blur-sm" : "opacity-100"
           }`}
         >
-          <p className="font-display text-sm font-semibold tracking-[0.08em] text-bone uppercase sm:text-base">
+          <p className="font-display text-bone text-sm font-semibold tracking-[0.08em] uppercase sm:text-base">
             {profile.name}
           </p>
-          <p className="mt-0.5 hidden text-xs text-bone/60 sm:block">{profile.headline}</p>
+          <p className="text-bone/60 mt-0.5 hidden text-xs sm:block">{profile.headline}</p>
         </div>
         <div className="flex shrink-0 flex-wrap justify-end gap-2">
           <IconButton

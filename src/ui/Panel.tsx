@@ -42,12 +42,12 @@ function ProjectsIndex() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-bone sm:text-3xl">
+        <h2 className="font-display text-bone text-2xl leading-[1.1] font-semibold tracking-[-0.02em] sm:text-3xl">
           Projects
         </h2>
-        <p className="mt-2 text-[15px] text-bone/75">Each planet is one of these. Pick one to fly there.</p>
+        <p className="text-bone/75 mt-2 text-[15px]">Each planet is one of these. Pick one to fly there.</p>
       </div>
-      <ul className="divide-y divide-bone/10 border-y border-bone/10">
+      <ul className="divide-bone/10 border-bone/10 divide-y border-y">
         {PLANET_BODIES.map((b) => (
           <li key={b.id}>
             <button
@@ -56,14 +56,14 @@ function ProjectsIndex() {
                 setIndexOpen(false);
                 setAutopilot(b.id);
               }}
-              className="group flex w-full items-center gap-4 py-3 text-left transition-colors hover:bg-bone/[0.04]"
+              className="group hover:bg-bone/[0.04] flex w-full items-center gap-4 py-3 text-left transition-colors"
             >
               <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: b.color }} />
               <span className="min-w-0 flex-1">
-                <span className="block font-medium text-bone">{b.label}</span>
-                <span className="block truncate text-sm text-bone/60">{b.project?.tagline}</span>
+                <span className="text-bone block font-medium">{b.label}</span>
+                <span className="text-bone/60 block truncate text-sm">{b.project?.tagline}</span>
               </span>
-              <span className="flex items-center gap-1 text-xs text-bone/60 transition-colors group-hover:text-amber">
+              <span className="text-bone/60 group-hover:text-amber flex items-center gap-1 text-xs transition-colors">
                 Fly there
                 <ArrowRight aria-hidden className="size-3.5" />
               </span>
@@ -72,13 +72,13 @@ function ProjectsIndex() {
         ))}
       </ul>
       <section>
-        <h3 className="text-sm font-medium text-bone/90">More work</h3>
+        <h3 className="text-bone/90 text-sm font-medium">More work</h3>
         <ul className="mt-3 space-y-3">
           {portfolio.sideProjects.map((p) => (
             <li key={p.name} className="text-sm">
               <span className="text-bone">{p.name}</span>
               <span className="text-bone/55"> · {p.kind}</span>
-              <p className="mt-0.5 text-bone/70">{p.description}</p>
+              <p className="text-bone/70 mt-0.5">{p.description}</p>
             </li>
           ))}
         </ul>
@@ -118,14 +118,17 @@ export function Panel() {
     }
     returnFocus.current = document.activeElement as HTMLElement | null;
     // Wait for the camera fly-in before moving focus (and the screen reader) here.
-    const timer = setTimeout(() => {
-      const h = dialog.current?.querySelector<HTMLElement>("h2");
-      if (h) {
-        h.tabIndex = -1;
-        h.focus({ preventScroll: true });
-      }
-      dialog.current?.scrollTo({ top: 0 });
-    }, landedId ? 1100 : 50);
+    const timer = setTimeout(
+      () => {
+        const h = dialog.current?.querySelector<HTMLElement>("h2");
+        if (h) {
+          h.tabIndex = -1;
+          h.focus({ preventScroll: true });
+        }
+        dialog.current?.scrollTo({ top: 0 });
+      },
+      landedId ? 1100 : 50,
+    );
     audio.cue("open");
     return () => clearTimeout(timer);
   }, [open, shownId, landedId]);
@@ -154,28 +157,30 @@ export function Panel() {
         "inset-x-2 bottom-2 max-h-[64dvh] sm:inset-x-auto sm:top-20 sm:right-5 sm:bottom-5 sm:max-h-none sm:w-[min(520px,max(400px,44vw))]",
         "transition-[opacity,transform,filter] ease-[var(--ease-out-expo)]",
         open
-          ? `translate-y-0 opacity-100 blur-0 duration-700 sm:translate-x-0 ${landedId ? "delay-[900ms]" : "delay-0"}`
+          ? `blur-0 translate-y-0 opacity-100 duration-700 sm:translate-x-0 ${landedId ? "delay-[900ms]" : "delay-0"}`
           : "pointer-events-none translate-y-6 opacity-0 blur-sm duration-300 sm:translate-x-6 sm:translate-y-0",
       ].join(" ")}
     >
-      <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-bone/10 bg-[#0c0c15]/80 px-5 py-3 backdrop-blur-md">
-        <p className="font-mono text-[11px] tracking-[0.18em] text-bone/60 uppercase">
+      <div className="border-bone/10 sticky top-0 z-10 flex items-center justify-between gap-3 border-b bg-[#0c0c15]/80 px-5 py-3 backdrop-blur-md">
+        <p className="text-bone/60 font-mono text-[11px] tracking-[0.18em] uppercase">
           {touring && landedId ? `Tour · stop ${tourIndex + 1} of ${TOUR_ORDER.length}` : label}
         </p>
         <button
           type="button"
           onClick={close}
-          className="-mr-2 inline-flex min-h-10 items-center gap-2 px-2 text-xs text-bone/70 transition-colors hover:text-bone"
+          className="text-bone/70 hover:text-bone -mr-2 inline-flex min-h-10 items-center gap-2 px-2 text-xs transition-colors"
         >
           {landedId ? "Leave orbit" : "Close"}
-          <kbd className="hidden border border-bone/20 px-1.5 py-0.5 font-mono text-[10px] text-bone/60 sm:inline">Esc</kbd>
+          <kbd className="border-bone/20 text-bone/60 hidden border px-1.5 py-0.5 font-mono text-[10px] sm:inline">
+            Esc
+          </kbd>
           <X aria-hidden className="size-4 sm:hidden" />
         </button>
       </div>
       <div className="flex-1 px-5 py-6 sm:px-7">{shownId && <PanelBody id={shownId} />}</div>
       {touring && landedId && (
-        <div className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-bone/10 bg-[#0c0c15]/85 px-5 py-3 backdrop-blur-md">
-          <button type="button" onClick={stopTour} className="min-h-10 text-sm text-bone/70 hover:text-bone">
+        <div className="border-bone/10 sticky bottom-0 flex items-center justify-between gap-3 border-t bg-[#0c0c15]/85 px-5 py-3 backdrop-blur-md">
+          <button type="button" onClick={stopTour} className="text-bone/70 hover:text-bone min-h-10 text-sm">
             End tour
           </button>
           <button
@@ -184,7 +189,7 @@ export function Panel() {
               audio.cue("select");
               continueTour();
             }}
-            className="inline-flex min-h-11 items-center gap-2 bg-amber px-5 text-sm font-medium text-void transition-[background-color,transform] hover:bg-[#ffc47e] active:scale-[0.98]"
+            className="bg-amber text-void inline-flex min-h-11 items-center gap-2 px-5 text-sm font-medium transition-[background-color,transform] hover:bg-[#ffc47e] active:scale-[0.98]"
           >
             {isLastStop ? "Finish tour" : "Next stop"}
             <ArrowRight aria-hidden className="size-4" />

@@ -8,7 +8,9 @@ import { runtime } from "@/lib/runtime";
 import { STAR_FRAGMENT, STAR_VERTEX } from "./shaders/space";
 
 /** Rough blackbody tints from cool red dwarfs to hot blue giants. */
-const STAR_TINTS = ["#ffb38a", "#ffd2a1", "#fff1e0", "#ffffff", "#dfe8ff", "#b9ccff"].map((c) => new Color(c));
+const STAR_TINTS = ["#ffb38a", "#ffd2a1", "#fff1e0", "#ffffff", "#dfe8ff", "#b9ccff"].map(
+  (c) => new Color(c),
+);
 
 function buildStars(count: number, minR: number, maxR: number, seed: number, sizeScale: number) {
   const rand = seededRandom(seed);

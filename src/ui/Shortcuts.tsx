@@ -36,7 +36,11 @@ export function Shortcuts() {
       if (konami === KONAMI.length) {
         konami = 0;
         s.unlock("konami");
-        gsap.fromTo(runtime.ship.trick, { roll: 0 }, { roll: Math.PI * 2, duration: 1.4, ease: "power3.inOut" });
+        gsap.fromTo(
+          runtime.ship.trick,
+          { roll: 0 },
+          { roll: Math.PI * 2, duration: 1.4, ease: "power3.inOut" },
+        );
       }
 
       switch (e.code) {

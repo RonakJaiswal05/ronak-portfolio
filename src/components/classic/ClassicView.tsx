@@ -24,10 +24,13 @@ const NAV = [
 function SectionTitle({ id, children, intro }: { id: string; children: React.ReactNode; intro?: string }) {
   return (
     <div className="mb-10 max-w-[60ch]">
-      <h2 id={id} className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-bone">
+      <h2
+        id={id}
+        className="font-display text-bone text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.02] font-semibold tracking-[-0.03em]"
+      >
         {children}
       </h2>
-      {intro && <p className="mt-3 text-base text-bone/70 [text-wrap:pretty]">{intro}</p>}
+      {intro && <p className="text-bone/70 mt-3 text-base [text-wrap:pretty]">{intro}</p>}
     </div>
   );
 }
@@ -39,10 +42,10 @@ function SectionTitle({ id, children, intro }: { id: string; children: React.Rea
  */
 export function ClassicView() {
   return (
-    <div id="classic" className="relative min-h-dvh overflow-x-clip bg-void text-bone">
+    <div id="classic" className="bg-void text-bone relative min-h-dvh overflow-x-clip">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-amber focus:px-4 focus:py-2 focus:text-void"
+        className="focus:bg-amber focus:text-void sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2"
       >
         Skip to content
       </a>
@@ -52,10 +55,10 @@ export function ClassicView() {
           {profile.name}
         </a>
         <nav aria-label="Sections" className="hidden md:block">
-          <ul className="flex gap-6 text-sm text-bone/70">
+          <ul className="text-bone/70 flex gap-6 text-sm">
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="transition-colors hover:text-bone">
+                <a href={n.href} className="hover:text-bone transition-colors">
                   {n.label}
                 </a>
               </li>
@@ -67,7 +70,10 @@ export function ClassicView() {
 
       <main id="main">
         {/* Hero: name, what I do, how to reach me, and the map of the 3D system. */}
-        <section aria-labelledby="classic-title" className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-8 lg:pt-16">
+        <section
+          aria-labelledby="classic-title"
+          className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-8 lg:pt-16"
+        >
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
             <div>
               <h1
@@ -81,10 +87,10 @@ export function ClassicView() {
                   </span>
                 ))}
               </h1>
-              <p className="mt-6 max-w-[34ch] text-lg leading-snug text-bone/85 [text-wrap:balance] sm:text-xl">
+              <p className="text-bone/85 mt-6 max-w-[34ch] text-lg leading-snug [text-wrap:balance] sm:text-xl">
                 {profile.headline}
               </p>
-              <p className="mt-3 text-sm text-bone/60">
+              <p className="text-bone/60 mt-3 text-sm">
                 {profile.role} · {profile.location}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -109,9 +115,12 @@ export function ClassicView() {
           </div>
         </section>
 
-        <section aria-labelledby="work" className="border-t border-bone/10">
+        <section aria-labelledby="work" className="border-bone/10 border-t">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-            <SectionTitle id="work" intro="Shopify stores and custom websites built for real brands, from jewellery and fashion to manufacturing and a Mumbai NGO.">
+            <SectionTitle
+              id="work"
+              intro="Shopify stores and custom websites built for real brands, from jewellery and fashion to manufacturing and a Mumbai NGO."
+            >
               Selected work
             </SectionTitle>
             <ol className="space-y-20">
@@ -126,11 +135,11 @@ export function ClassicView() {
             </ol>
 
             <div className="mt-24">
-              <h3 className="text-lg font-semibold text-bone">More work</h3>
-              <ul className="mt-6 grid gap-x-10 gap-y-8 border-t border-bone/10 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+              <h3 className="text-bone text-lg font-semibold">More work</h3>
+              <ul className="border-bone/10 mt-6 grid gap-x-10 gap-y-8 border-t pt-8 sm:grid-cols-2 lg:grid-cols-3">
                 {sideProjects.map((p) => (
                   <li key={p.name}>
-                    <p className="font-medium text-bone">
+                    <p className="text-bone font-medium">
                       {p.url ? (
                         <a href={p.url} className="link" target="_blank" rel="noopener noreferrer">
                           {p.name}
@@ -139,10 +148,10 @@ export function ClassicView() {
                         p.name
                       )}
                     </p>
-                    <p className="mt-0.5 font-mono text-xs text-bone/55">
+                    <p className="text-bone/55 mt-0.5 font-mono text-xs">
                       {p.kind} · {p.tech.join(", ")}
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-bone/75">{p.description}</p>
+                    <p className="text-bone/75 mt-2 text-sm leading-relaxed">{p.description}</p>
                   </li>
                 ))}
               </ul>
@@ -150,14 +159,14 @@ export function ClassicView() {
           </div>
         </section>
 
-        <section aria-labelledby="about" className="border-t border-bone/10">
+        <section aria-labelledby="about" className="border-bone/10 border-t">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.6fr]">
             <SectionTitle id="about">About</SectionTitle>
             <AboutContent as="h3" showName={false} />
           </div>
         </section>
 
-        <section aria-labelledby="skills" className="border-t border-bone/10">
+        <section aria-labelledby="skills" className="border-bone/10 border-t">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.6fr]">
             <SectionTitle id="skills" intro="In the 3D view these are the asteroid belt.">
               Skills
@@ -166,14 +175,17 @@ export function ClassicView() {
           </div>
         </section>
 
-        <section aria-labelledby="experience" className="border-t border-bone/10">
+        <section aria-labelledby="experience" className="border-bone/10 border-t">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.6fr]">
             <SectionTitle id="experience">Experience</SectionTitle>
             <ExperienceContent as="h3" showTitle={false} />
           </div>
         </section>
 
-        <section aria-labelledby="contact" className="border-t border-bone/10 bg-[linear-gradient(180deg,transparent,rgb(20_26_74/0.35))]">
+        <section
+          aria-labelledby="contact"
+          className="border-bone/10 border-t bg-[linear-gradient(180deg,transparent,rgb(20_26_74/0.35))]"
+        >
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.6fr]">
             <SectionTitle
               id="contact"
@@ -186,11 +198,9 @@ export function ClassicView() {
         </section>
       </main>
 
-      <footer className="border-t border-bone/10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-bone/55 sm:px-8">
-          <p>
-            © {profile.name}. Built by hand with Next.js and three.js, every planet procedural.
-          </p>
+      <footer className="border-bone/10 border-t">
+        <div className="text-bone/55 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm sm:px-8">
+          <p>© {profile.name}. Built by hand with Next.js and three.js, every planet procedural.</p>
           <LaunchButton>Launch the solar system</LaunchButton>
         </div>
       </footer>

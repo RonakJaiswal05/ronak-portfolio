@@ -61,15 +61,15 @@ export function Intro() {
       <div
         aria-hidden={!showOverlay}
         inert={!showOverlay}
-        className={`fixed inset-0 z-50 grid place-items-center bg-void transition-opacity duration-700 ease-[var(--ease-out-expo)] ${
+        className={`bg-void fixed inset-0 z-50 grid place-items-center transition-opacity duration-700 ease-[var(--ease-out-expo)] ${
           showOverlay ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
         <div className="w-[min(420px,calc(100vw-3rem))]">
-          <p className="font-display text-xl font-semibold tracking-[0.06em] text-bone uppercase sm:text-2xl">
+          <p className="font-display text-bone text-xl font-semibold tracking-[0.06em] uppercase sm:text-2xl">
             {portfolio.profile.name}
           </p>
-          <p className="mt-1 text-sm text-bone/60">{portfolio.profile.role}</p>
+          <p className="text-bone/60 mt-1 text-sm">{portfolio.profile.role}</p>
 
           <div className="mt-10">
             <div
@@ -78,14 +78,14 @@ export function Intro() {
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(progress * 100)}
-              className="h-px w-full bg-bone/12"
+              className="bg-bone/12 h-px w-full"
             >
               <div
-                className="h-px origin-left bg-amber transition-transform duration-500 ease-[var(--ease-out-expo)]"
+                className="bg-amber h-px origin-left transition-transform duration-500 ease-[var(--ease-out-expo)]"
                 style={{ transform: `scaleX(${progress})` }}
               />
             </div>
-            <div className="tabular mt-3 flex justify-between font-mono text-[11px] text-bone/60">
+            <div className="tabular text-bone/60 mt-3 flex justify-between font-mono text-[11px]">
               <span aria-live="polite">{label}</span>
               <span>{String(Math.round(progress * 100)).padStart(3, " ")}%</span>
             </div>
@@ -101,16 +101,16 @@ export function Intro() {
               type="button"
               onClick={engage}
               disabled={phase !== "ready"}
-              className="inline-flex min-h-12 items-center rounded-full bg-amber px-7 text-sm font-semibold tracking-wide text-void shadow-[0_10px_40px_-10px_rgb(255_179_92/0.7)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
+              className="bg-amber text-void inline-flex min-h-12 items-center rounded-full px-7 text-sm font-semibold tracking-wide shadow-[0_10px_40px_-10px_rgb(255_179_92/0.7)] transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
             >
               Engage
             </button>
-            <button type="button" onClick={() => switchMode("classic")} className="link text-sm text-bone/70">
+            <button type="button" onClick={() => switchMode("classic")} className="link text-bone/70 text-sm">
               Use the classic view instead
             </button>
           </div>
           <p
-            className={`mt-6 text-xs text-bone/50 transition-opacity duration-700 ${phase === "ready" ? "opacity-100" : "opacity-0"}`}
+            className={`text-bone/50 mt-6 text-xs transition-opacity duration-700 ${phase === "ready" ? "opacity-100" : "opacity-0"}`}
           >
             Sound on. Fly with WASD and drag to steer, or let the autopilot give you the tour.
           </p>
@@ -130,7 +130,10 @@ function TitleCard({ onDone }: { onDone: () => void }) {
     const leave = () => setLeaving(true);
     const timer = setTimeout(leave, 6500);
     const onKey = (e: KeyboardEvent) => {
-      if (["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) leave();
+      if (
+        ["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)
+      )
+        leave();
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -154,7 +157,7 @@ function TitleCard({ onDone }: { onDone: () => void }) {
         leaving ? "-translate-y-3 opacity-0 blur-md" : "opacity-100"
       }`}
     >
-      <p className="font-display text-[clamp(2.6rem,7.4vw,6rem)] leading-[0.92] font-semibold tracking-[-0.03em] text-bone uppercase">
+      <p className="font-display text-bone text-[clamp(2.6rem,7.4vw,6rem)] leading-[0.92] font-semibold tracking-[-0.03em] uppercase">
         {words.map((word) => (
           <span key={word} className="block">
             {word.split("").map((ch) => {
@@ -173,7 +176,7 @@ function TitleCard({ onDone }: { onDone: () => void }) {
         ))}
       </p>
       <p
-        className="mt-5 max-w-[36ch] text-base text-bone/80 motion-safe:animate-[letter-in_1200ms_var(--ease-out-expo)_both] sm:text-lg"
+        className="text-bone/80 mt-5 max-w-[36ch] text-base motion-safe:animate-[letter-in_1200ms_var(--ease-out-expo)_both] sm:text-lg"
         style={{ animationDelay: `${index * 45 + 200}ms` }}
       >
         {profile.headline}

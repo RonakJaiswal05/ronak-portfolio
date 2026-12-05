@@ -21,7 +21,11 @@ export interface Achievement {
 }
 
 export const ACHIEVEMENTS: Record<string, Achievement> = {
-  "first-landing": { id: "first-landing", title: "First contact", body: "You landed somewhere. It gets better." },
+  "first-landing": {
+    id: "first-landing",
+    title: "First contact",
+    body: "You landed somewhere. It gets better.",
+  },
   "speed-demon": { id: "speed-demon", title: "Afterburner", body: "Held full boost. The engines approve." },
   "comet-chaser": { id: "comet-chaser", title: "Comet chaser", body: "Caught the comet mid-orbit." },
   cartographer: {
@@ -124,7 +128,8 @@ export const useOrbit = create<OrbitState>((set, get) => ({
   leave: () => set({ landedId: null }),
 
   setAutopilot: (autopilotTarget) => set({ autopilotTarget }),
-  startTour: () => set({ touring: true, tourIndex: 0, landedId: null, autopilotTarget: null, indexOpen: false }),
+  startTour: () =>
+    set({ touring: true, tourIndex: 0, landedId: null, autopilotTarget: null, indexOpen: false }),
   stopTour: () => set({ touring: false, autopilotTarget: null }),
   continueTour: () => set((s) => ({ tourIndex: s.tourIndex + 1, landedId: null })),
 

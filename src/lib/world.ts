@@ -89,7 +89,12 @@ function buildBodies(): Body[] {
       radius: look.radius ?? 2,
       approach: (look.radius ?? 2) * 3 + 8,
       color: look.atmosphere,
-      orbit: { radius: r, speed: angularSpeed(r), phase: rand() * Math.PI * 2, inclination: (rand() - 0.5) * 0.12 },
+      orbit: {
+        radius: r,
+        speed: angularSpeed(r),
+        phase: rand() * Math.PI * 2,
+        inclination: (rand() - 0.5) * 0.12,
+      },
       project,
       look,
     });

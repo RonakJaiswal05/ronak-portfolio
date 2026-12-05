@@ -62,8 +62,13 @@ export function FlightSystem({ surface }: { surface: HTMLElement | null }) {
 
     // Any manual input hands control back from the autopilot (and ends a tour).
     const manual =
-      input.forward !== 0 || input.yaw !== 0 || input.lift !== 0 || input.steer.x !== 0 || input.steer.y !== 0 ||
-      input.joystick.x !== 0 || input.joystick.y !== 0;
+      input.forward !== 0 ||
+      input.yaw !== 0 ||
+      input.lift !== 0 ||
+      input.steer.x !== 0 ||
+      input.steer.y !== 0 ||
+      input.joystick.x !== 0 ||
+      input.joystick.y !== 0;
     if (flying && autopilotTarget && manual) useOrbit.getState().stopTour();
 
     if (flying && autopilotTarget && !manual) {

@@ -31,7 +31,12 @@ export function AsteroidBelt({ count = 1600 }: { count?: number }) {
     () => ({
       geometries: [makeRockGeometry(1, 1, 0.38), makeRockGeometry(2, 1, 0.3), makeRockGeometry(3, 2, 0.22)],
       material: new MeshStandardMaterial({ roughness: 0.92, metalness: 0.08, flatShading: true }),
-      skillMaterial: new MeshStandardMaterial({ color: "#a39a8e", roughness: 0.75, metalness: 0.15, flatShading: true }),
+      skillMaterial: new MeshStandardMaterial({
+        color: "#a39a8e",
+        roughness: 0.75,
+        metalness: 0.15,
+        flatShading: true,
+      }),
     }),
     [],
   );
@@ -43,7 +48,11 @@ export function AsteroidBelt({ count = 1600 }: { count?: number }) {
       const r = BELT.radius + gaussian(rand) * BELT.width * 0.35;
       return {
         ...s,
-        position: [Math.cos(angle) * r, gaussian(rand) * 1.2, Math.sin(angle) * r] as [number, number, number],
+        position: [Math.cos(angle) * r, gaussian(rand) * 1.2, Math.sin(angle) * r] as [
+          number,
+          number,
+          number,
+        ],
         scale: 0.9 + rand() * 0.6,
         spin: [rand() * 0.4, rand() * 0.4, rand() * 0.2] as [number, number, number],
         geometry: i % 3,
@@ -68,7 +77,10 @@ export function AsteroidBelt({ count = 1600 }: { count?: number }) {
       dummy.scale.set(size, size * (0.7 + rand() * 0.5), size);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
-      mesh.setColorAt(i, color.set(tints[Math.floor(rand() * tints.length)]).multiplyScalar(0.8 + rand() * 0.4));
+      mesh.setColorAt(
+        i,
+        color.set(tints[Math.floor(rand() * tints.length)]).multiplyScalar(0.8 + rand() * 0.4),
+      );
     }
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;

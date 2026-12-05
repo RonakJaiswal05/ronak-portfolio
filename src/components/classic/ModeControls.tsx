@@ -4,7 +4,13 @@ import { Orbit } from "lucide-react";
 import { switchMode } from "@/lib/mode";
 import { useOrbit } from "@/lib/store";
 
-export function LaunchButton({ variant = "ghost", children }: { variant?: "ghost" | "primary"; children?: React.ReactNode }) {
+export function LaunchButton({
+  variant = "ghost",
+  children,
+}: {
+  variant?: "ghost" | "primary";
+  children?: React.ReactNode;
+}) {
   const look =
     variant === "primary"
       ? "bg-amber text-void hover:bg-[#ffc47e]"
@@ -31,7 +37,7 @@ export function ReasonNotice() {
   const reason = useOrbit((s) => s.classicReason);
   if (!reason || !REASONS[reason]) return null;
   return (
-    <div role="note" className="border border-bone/15 bg-bone/[0.03] px-4 py-3 text-sm text-bone/80">
+    <div role="note" className="border-bone/15 bg-bone/[0.03] text-bone/80 border px-4 py-3 text-sm">
       {REASONS[reason]} The same portfolio also exists as an explorable 3D solar system.{" "}
       <button type="button" onClick={() => switchMode("3d")} className="link text-bone">
         Launch it anyway

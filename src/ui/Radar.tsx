@@ -10,7 +10,11 @@ import { BELT, BODIES, COMET_ORBIT, WORLD_BOUNDS, bodyPosition } from "@/lib/wor
 const pos = new Vector3();
 /** Precomputed comet path, drawn as a dotted ellipse. */
 const COMET_PATH = Array.from({ length: 90 }, (_, i) => {
-  const p = bodyPosition(BODIES.find((b) => b.kind === "comet")!, (i / 90) * COMET_ORBIT.period, new Vector3());
+  const p = bodyPosition(
+    BODIES.find((b) => b.kind === "comet")!,
+    (i / 90) * COMET_ORBIT.period,
+    new Vector3(),
+  );
   return [p.x, p.z] as const;
 });
 
@@ -69,7 +73,9 @@ export function Radar() {
       ctx.strokeStyle = "rgba(159,216,255,0.25)";
       ctx.setLineDash([2, 4]);
       ctx.beginPath();
-      COMET_PATH.forEach(([x, z], i) => (i ? ctx.lineTo(c + x * scale, c + z * scale) : ctx.moveTo(c + x * scale, c + z * scale)));
+      COMET_PATH.forEach(([x, z], i) =>
+        i ? ctx.lineTo(c + x * scale, c + z * scale) : ctx.moveTo(c + x * scale, c + z * scale),
+      );
       ctx.closePath();
       ctx.stroke();
       ctx.setLineDash([]);
@@ -150,8 +156,10 @@ export function Radar() {
             aria-current={autopilotTarget === b.id ? "location" : undefined}
           >
             <span
-              className={`pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap border border-bone/15 bg-[#0b0b14]/95 px-2 py-1 font-mono text-[10px] text-bone transition-opacity duration-150 ${
-                nearbyId === b.id ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+              className={`border-bone/15 text-bone pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 border bg-[#0b0b14]/95 px-2 py-1 font-mono text-[10px] whitespace-nowrap transition-opacity duration-150 ${
+                nearbyId === b.id
+                  ? "opacity-100"
+                  : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
               }`}
             >
               {b.label} · {b.caption}

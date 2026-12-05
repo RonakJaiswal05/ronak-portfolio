@@ -14,13 +14,13 @@ function ToastItem({ toast }: { toast: Toast }) {
   }, [toast.id, dismiss]);
   return (
     <li className="glass brackets flex items-start gap-3 px-4 py-3 motion-safe:animate-[toast-in_600ms_var(--ease-out-expo)_both]">
-      <Trophy aria-hidden className="mt-0.5 size-4 shrink-0 text-amber" />
+      <Trophy aria-hidden className="text-amber mt-0.5 size-4 shrink-0" />
       <div>
-        <p className="text-sm font-medium text-bone">
+        <p className="text-bone text-sm font-medium">
           <span className="sr-only">Achievement unlocked: </span>
           {toast.title}
         </p>
-        <p className="mt-0.5 text-xs text-bone/70">{toast.body}</p>
+        <p className="text-bone/70 mt-0.5 text-xs">{toast.body}</p>
       </div>
     </li>
   );

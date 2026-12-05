@@ -17,24 +17,24 @@ export function AboutContent({ as: H = "h2", showName = true }: { as?: Level; sh
     <div className="space-y-6">
       {showName && (
         <div>
-          <H className="font-display text-3xl leading-[1.05] font-semibold tracking-[-0.02em] text-bone sm:text-4xl">
+          <H className="font-display text-bone text-3xl leading-[1.05] font-semibold tracking-[-0.02em] sm:text-4xl">
             {profile.name}
           </H>
-          <p className="mt-2 text-base text-bone/75">
+          <p className="text-bone/75 mt-2 text-base">
             {profile.role} · {profile.location}
           </p>
         </div>
       )}
-      <div className="max-w-[65ch] space-y-4 text-[15px] leading-relaxed text-bone/85">
+      <div className="text-bone/85 max-w-[65ch] space-y-4 text-[15px] leading-relaxed">
         {profile.bio.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
-      <dl className="grid grid-cols-3 gap-px border border-bone/12 bg-bone/12">
+      <dl className="border-bone/12 bg-bone/12 grid grid-cols-3 gap-px border">
         {profile.stats.map((s) => (
           <div key={s.label} className="bg-[#0b0b14] px-3 py-3">
-            <dt className="text-xs leading-snug text-bone/60">{s.label}</dt>
-            <dd className="tabular mt-1 font-mono text-xl text-bone">{s.value}</dd>
+            <dt className="text-bone/60 text-xs leading-snug">{s.label}</dt>
+            <dd className="tabular text-bone mt-1 font-mono text-xl">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -68,24 +68,24 @@ export function ProjectContent({
   return (
     <article className="space-y-5">
       <div>
-        <H className="font-display text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-bone sm:text-3xl">
+        <H className="font-display text-bone text-2xl leading-[1.1] font-semibold tracking-[-0.02em] sm:text-3xl">
           {project.name}
         </H>
         <Meta className="mt-2">
           {project.kind} · {project.client} · {project.year}
         </Meta>
-        <p className="mt-3 text-base text-bone/80 [text-wrap:pretty]">{project.tagline}</p>
+        <p className="text-bone/80 mt-3 text-base [text-wrap:pretty]">{project.tagline}</p>
       </div>
       {plate && <ProjectPlate project={project} />}
-      <div className="max-w-[65ch] space-y-3 text-[15px] leading-relaxed text-bone/85">
+      <div className="text-bone/85 max-w-[65ch] space-y-3 text-[15px] leading-relaxed">
         {project.summary.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
-      <ul className="space-y-2 text-[15px] leading-relaxed text-bone/85">
+      <ul className="text-bone/85 space-y-2 text-[15px] leading-relaxed">
         {project.highlights.map((h) => (
           <li key={h} className="flex gap-3">
-            <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-amber" />
+            <span aria-hidden className="bg-amber mt-[0.7em] h-px w-3 shrink-0" />
             <span>{h}</span>
           </li>
         ))}
@@ -108,7 +108,7 @@ export function ProjectContent({
             Source on GitHub
           </ActionLink>
         ) : (
-          <p className="text-sm text-bone/55">Client work, source is private.</p>
+          <p className="text-bone/55 text-sm">Client work, source is private.</p>
         )}
       </div>
     </article>
@@ -121,10 +121,10 @@ export function SkillsContent({ as: H = "h2", showTitle = true }: { as?: Level; 
     <div className="space-y-6">
       {showTitle && (
         <div>
-          <H className="font-display text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-bone sm:text-3xl">
+          <H className="font-display text-bone text-2xl leading-[1.1] font-semibold tracking-[-0.02em] sm:text-3xl">
             Skills
           </H>
-          <p className="mt-2 max-w-[60ch] text-[15px] text-bone/75">
+          <p className="text-bone/75 mt-2 max-w-[60ch] text-[15px]">
             Every asteroid out there is one of these. Fly the belt to see them up close.
           </p>
         </div>
@@ -132,7 +132,7 @@ export function SkillsContent({ as: H = "h2", showTitle = true }: { as?: Level; 
       <div className="grid gap-5 sm:grid-cols-2">
         {portfolio.skillGroups.map((group) => (
           <section key={group.name}>
-            <G className="mb-2 flex items-center gap-2 text-sm font-medium text-bone/90">
+            <G className="text-bone/90 mb-2 flex items-center gap-2 text-sm font-medium">
               <span aria-hidden className="size-2 rounded-full" style={{ background: group.color }} />
               {group.name}
             </G>
@@ -155,11 +155,11 @@ export function ExperienceContent({ as: H = "h2", showTitle = true }: { as?: Lev
   return (
     <div className="space-y-6">
       {showTitle && (
-        <H className="font-display text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-bone sm:text-3xl">
+        <H className="font-display text-bone text-2xl leading-[1.1] font-semibold tracking-[-0.02em] sm:text-3xl">
           Experience
         </H>
       )}
-      <ol className="relative space-y-7 border-l border-bone/15 pl-6">
+      <ol className="border-bone/15 relative space-y-7 border-l pl-6">
         {portfolio.experience.map((role) => (
           <li key={`${role.company}-${role.title}`} className="relative">
             <span
@@ -171,10 +171,10 @@ export function ExperienceContent({ as: H = "h2", showTitle = true }: { as?: Lev
             <Meta className="tabular">
               {role.start} – {role.end}
             </Meta>
-            <R className="mt-1 text-base font-semibold text-bone">
-              {role.title} <span className="font-normal text-bone/70">· {role.company}</span>
+            <R className="text-bone mt-1 text-base font-semibold">
+              {role.title} <span className="text-bone/70 font-normal">· {role.company}</span>
             </R>
-            <ul className="mt-2 max-w-[65ch] space-y-1.5 text-[15px] leading-relaxed text-bone/80">
+            <ul className="text-bone/80 mt-2 max-w-[65ch] space-y-1.5 text-[15px] leading-relaxed">
               {role.points.map((p) => (
                 <li key={p}>{p}</li>
               ))}
@@ -182,10 +182,10 @@ export function ExperienceContent({ as: H = "h2", showTitle = true }: { as?: Lev
           </li>
         ))}
       </ol>
-      <div className="grid gap-5 border-t border-bone/12 pt-5 sm:grid-cols-2">
+      <div className="border-bone/12 grid gap-5 border-t pt-5 sm:grid-cols-2">
         <section>
-          <R className="text-sm font-medium text-bone/90">Education</R>
-          <ul className="mt-2 space-y-2 text-sm text-bone/75">
+          <R className="text-bone/90 text-sm font-medium">Education</R>
+          <ul className="text-bone/75 mt-2 space-y-2 text-sm">
             {portfolio.education.map((e) => (
               <li key={e.degree}>
                 <span className="text-bone/90">{e.degree}</span>
@@ -196,8 +196,8 @@ export function ExperienceContent({ as: H = "h2", showTitle = true }: { as?: Lev
           </ul>
         </section>
         <section>
-          <R className="text-sm font-medium text-bone/90">Certifications</R>
-          <ul className="mt-2 space-y-2 text-sm text-bone/75">
+          <R className="text-bone/90 text-sm font-medium">Certifications</R>
+          <ul className="text-bone/75 mt-2 space-y-2 text-sm">
             {portfolio.certifications.map((c) => (
               <li key={c}>{c}</li>
             ))}
@@ -213,17 +213,17 @@ export function ContactContent({ as: H = "h2", showTitle = true }: { as?: Level;
     <div className="space-y-6">
       {showTitle && (
         <div>
-          <H className="font-display text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-bone sm:text-3xl">
+          <H className="font-display text-bone text-2xl leading-[1.1] font-semibold tracking-[-0.02em] sm:text-3xl">
             Get in touch
           </H>
-          <p className="mt-2 max-w-[60ch] text-[15px] text-bone/75">
-            Building a store, fixing one that doesn’t convert, or hiring? Send a message and I’ll reply within a day
-            or two.
+          <p className="text-bone/75 mt-2 max-w-[60ch] text-[15px]">
+            Building a store, fixing one that doesn’t convert, or hiring? Send a message and I’ll reply within
+            a day or two.
           </p>
         </div>
       )}
       <ContactForm />
-      <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-bone/12 pt-5 text-sm">
+      <div className="border-bone/12 flex flex-wrap gap-x-6 gap-y-2 border-t pt-5 text-sm">
         <a className="link text-bone/85" href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
@@ -233,7 +233,13 @@ export function ContactContent({ as: H = "h2", showTitle = true }: { as?: Level;
           </a>
         )}
         {profile.links.map((l) => (
-          <a key={l.href} className="link text-bone/85" href={l.href} target="_blank" rel="noopener noreferrer">
+          <a
+            key={l.href}
+            className="link text-bone/85"
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {l.label}
           </a>
         ))}
@@ -248,12 +254,12 @@ export function ContactContent({ as: H = "h2", showTitle = true }: { as?: Level;
 export function SecretContent({ as: H = "h2" }: { as?: Level }) {
   return (
     <div className="space-y-4">
-      <H className="font-display text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-bone sm:text-3xl">
+      <H className="font-display text-bone text-2xl leading-[1.1] font-semibold tracking-[-0.02em] sm:text-3xl">
         {portfolio.secret.title}
       </H>
       <Meta>{portfolio.secret.name} · not on any chart</Meta>
-      <p className="max-w-[60ch] text-[15px] leading-relaxed text-bone/85">{portfolio.secret.fact}</p>
-      <p className="text-sm text-bone/60">Thanks for exploring this far. That curiosity is worth an email.</p>
+      <p className="text-bone/85 max-w-[60ch] text-[15px] leading-relaxed">{portfolio.secret.fact}</p>
+      <p className="text-bone/60 text-sm">Thanks for exploring this far. That curiosity is worth an email.</p>
       <ActionLink variant="primary" href={`mailto:${profile.email}?subject=Found%20${portfolio.secret.name}`}>
         Say hi
       </ActionLink>

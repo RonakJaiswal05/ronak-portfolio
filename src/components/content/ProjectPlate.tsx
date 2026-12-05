@@ -9,16 +9,21 @@ import { resolveLook } from "@/lib/world";
 export function ProjectPlate({ project }: { project: Project }) {
   const look = resolveLook(project);
   const [dark, mid, light] = look.palette;
-  const domain = project.liveUrl ? new URL(project.liveUrl).hostname.replace(/^www\./, "") : `${project.slug}`;
+  const domain = project.liveUrl
+    ? new URL(project.liveUrl).hostname.replace(/^www\./, "")
+    : `${project.slug}`;
   return (
-    <figure className="overflow-hidden border border-bone/12" aria-label={`${project.name} preview placeholder`}>
-      <div className="flex items-center gap-2 border-b border-bone/10 bg-[#0d0d16] px-3 py-2">
+    <figure
+      className="border-bone/12 overflow-hidden border"
+      aria-label={`${project.name} preview placeholder`}
+    >
+      <div className="border-bone/10 flex items-center gap-2 border-b bg-[#0d0d16] px-3 py-2">
         <span aria-hidden className="flex gap-1.5">
-          <span className="size-2 rounded-full bg-bone/20" />
-          <span className="size-2 rounded-full bg-bone/20" />
-          <span className="size-2 rounded-full bg-bone/20" />
+          <span className="bg-bone/20 size-2 rounded-full" />
+          <span className="bg-bone/20 size-2 rounded-full" />
+          <span className="bg-bone/20 size-2 rounded-full" />
         </span>
-        <span className="truncate font-mono text-[11px] text-bone/50">{domain}</span>
+        <span className="text-bone/50 truncate font-mono text-[11px]">{domain}</span>
       </div>
       <div
         className="relative aspect-[16/9]"
@@ -36,10 +41,10 @@ export function ProjectPlate({ project }: { project: Project }) {
           }}
         />
         <div className="absolute inset-x-5 bottom-4">
-          <p className="font-display text-lg leading-tight font-semibold text-bone [text-wrap:balance] sm:text-xl">
+          <p className="font-display text-bone text-lg leading-tight font-semibold [text-wrap:balance] sm:text-xl">
             {project.name}
           </p>
-          <p className="mt-1 font-mono text-[11px] text-bone/60">Screenshot coming soon</p>
+          <p className="text-bone/60 mt-1 font-mono text-[11px]">Screenshot coming soon</p>
         </div>
       </div>
     </figure>

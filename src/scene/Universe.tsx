@@ -40,4 +40,3 @@ export function Universe({ lite }: { lite: boolean }) {
     </>
   );
 }
-

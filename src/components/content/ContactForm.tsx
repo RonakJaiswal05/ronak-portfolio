@@ -39,14 +39,19 @@ export function ContactForm() {
     "w-full border border-bone/18 bg-[#0a0a12]/70 px-3 py-2.5 text-[15px] text-bone placeholder:text-bone/40 transition-colors duration-200 hover:border-bone/35 focus:border-amber focus:outline-none";
 
   return (
-    <form onSubmit={send} noValidate className="space-y-3" aria-describedby={error ? `${id}-error` : undefined}>
+    <form
+      onSubmit={send}
+      noValidate
+      className="space-y-3"
+      aria-describedby={error ? `${id}-error` : undefined}
+    >
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block space-y-1.5">
-          <span className="text-sm text-bone/80">Name</span>
+          <span className="text-bone/80 text-sm">Name</span>
           <input name="name" autoComplete="name" required className={field} placeholder="Your name" />
         </label>
         <label className="block space-y-1.5">
-          <span className="text-sm text-bone/80">
+          <span className="text-bone/80 text-sm">
             Email <span className="text-bone/50">(optional)</span>
           </span>
           <input
@@ -61,7 +66,7 @@ export function ContactForm() {
         </label>
       </div>
       <label className="block space-y-1.5">
-        <span className="text-sm text-bone/80">Message</span>
+        <span className="text-bone/80 text-sm">Message</span>
         <textarea
           name="message"
           required
@@ -78,13 +83,19 @@ export function ContactForm() {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center gap-2 bg-amber px-5 text-sm font-medium text-void transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
+          className="bg-amber text-void inline-flex min-h-11 items-center gap-2 px-5 text-sm font-medium transition-[background-color,transform] duration-200 hover:bg-[#ffc47e] active:scale-[0.98]"
         >
-          {status === "sent" ? <Check aria-hidden className="size-4" /> : <Send aria-hidden className="size-4" />}
+          {status === "sent" ? (
+            <Check aria-hidden className="size-4" />
+          ) : (
+            <Send aria-hidden className="size-4" />
+          )}
           {status === "sent" ? "Opened in your mail app" : "Send message"}
         </button>
-        <p className="text-xs text-bone/55" aria-live="polite">
-          {status === "sent" ? "Nothing opened? Email the address below directly." : "Opens your mail app, pre-filled."}
+        <p className="text-bone/55 text-xs" aria-live="polite">
+          {status === "sent"
+            ? "Nothing opened? Email the address below directly."
+            : "Opens your mail app, pre-filled."}
         </p>
       </div>
     </form>
